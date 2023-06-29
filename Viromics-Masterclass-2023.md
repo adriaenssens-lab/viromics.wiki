@@ -52,6 +52,7 @@ Unfortunately, Phanta is down for maintenance until July 3rd 2023, so you will h
 
 ## MetaPhage
 The reads to report pipeline MetaPhage is currently being redeveloped but the original version still works. The documentation is extremely comprehensive, so need to for me to elaborate here.   
+If you can't get the pipeline installed, it is worth checking out the workflow itself. For your application it might be more useful to use only some of the underlying freeware programme components. 
 
 ⚠️ The pipeline requires [Nextflow](https://www.nextflow.io/) to be installed first to run the different modules/programmes.
 
@@ -59,7 +60,7 @@ What do you need to run the pipeline?
 - read files
 - a csv file to describe your metadata including the read file names
 - a config file that can be generated using a custom python script, see explanation [here](https://mattiapandolfovr.github.io/MetaPhage/new)
-- the databases 
+- the databases for classification
 
 
 
