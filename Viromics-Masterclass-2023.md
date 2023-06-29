@@ -31,7 +31,8 @@ We'll run the `end-to-end` pipeline of geNomad on the `contigs_5k.fasta` file.
 genomad end-to-end --cleanup --splits 8 ~/transfer/incoming/evelien_stuff/MMBDTP/scaffolds.fasta genomad_output ~/transfer/incoming/evelien_stuff/MMBDTP/genomad/genomad_db/
 ```
 
-Running the pipeline might take a while. You might want to check how big the file is and how many contigs there are. 
+Running the pipeline might take a while. You might want to check how big the file is and how many contigs there are.  
+
 ❓ How would you use the command line to check the number of contigs?
 
 💡 You can use the [seqfu](https://telatin.github.io/seqfu2/) utilities for a lot of your sequence-based investigations. 
@@ -45,6 +46,21 @@ For your convenience, I've already run geNomad. Check here:
 geNomad produces a lot of files and folders, even when running it with the `--cleanup` flag that removes intermediary files. 
 
 Let's have a look at the summary directory with the file `contigs_5k_virus_summary.tsv`. 
+
+## Phanta
+Unfortunately, Phanta is down for maintenance until July 3rd 2023, so you will have to try this on your own time. 
+
+## MetaPhage
+The reads to report pipeline MetaPhage is currently being redeveloped but the original version still works. The documentation is extremely comprehensive, so need to for me to elaborate here.   
+
+⚠️ The pipeline requires [Nextflow](https://www.nextflow.io/) to be installed first to run the different modules/programmes.
+
+What do you need to run the pipeline?
+- read files
+- a csv file to describe your metadata including the read file names
+- a config file that can be generated using a custom python script, see explanation [here](https://mattiapandolfovr.github.io/MetaPhage/new)
+- the databases 
+
 
 
 
