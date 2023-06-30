@@ -28,7 +28,7 @@ The geNomad database and the contigs we will use are available from the Informat
 ```
 We'll run the `end-to-end` pipeline of geNomad on the `contigs_5k.fasta` file. 
 ```{bash}
-genomad end-to-end --cleanup --splits 8 ~/transfer/incoming/evelien_stuff/MMBDTP/contigs_5kk.fasta genomad_output ~/transfer/incoming/evelien_stuff/MMBDTP/genomad/genomad_db
+genomad end-to-end --cleanup --splits 8 ~/transfer/incoming/evelien_stuff/MMBDTP/contigs_5k.fasta genomad_output ~/transfer/incoming/evelien_stuff/MMBDTP/genomad/genomad_db
 ```
 
 Running the pipeline might take a while. You might want to check how big the file is and how many contigs there are.  
