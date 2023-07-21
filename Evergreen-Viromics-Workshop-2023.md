@@ -20,7 +20,7 @@ One of the teaching staff will need to give you access to the workshop team, wit
 ### Setting up a Notebook Server
 💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
 
-You can navigate to https://bryn.climb.ac.uk/ and click on the "Notebook Servers" link on the left hand menu. On the right hand side of the screen, you will see a green button with "Launch notebook server". Click on the button and wait for your notebook to be initialised.  
+You can navigate to https://bryn.climb.ac.uk/ and click on the "Notebook Servers" link on the left hand menu. On the right hand side of the screen, you will see a green button with "Launch notebook server". Click on the button, choose a standard server (not GPU) and wait for your notebook to be initialised.  
 Once it's ready, you can click on the notebook link and it will open in a new browser tab or window.  
    
 In the notebook launcher there are many options, we will choose Terminal to begin with.  
