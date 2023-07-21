@@ -6,9 +6,9 @@ This workshop was created by:
 
 Support for the workshop was provided by the Evergreen meeting organisers and by [CLIMB-BIG-DATA](https://www.climb.ac.uk/getting-started/).
 
-## Getting started
+# Getting started
 
-### Setting up a CLIMB-BIG-DATA account
+## Setting up a CLIMB-BIG-DATA account
 Each participant will need to set up an account on CLIMB-BIG-DATA.   
    
 One of the teaching staff will need to give you access to the workshop team, with an email address of your choice. You will then get an invite and can use that link to create an account on the CLIMB-BIG-DATA system.  
@@ -17,7 +17,7 @@ One of the teaching staff will need to give you access to the workshop team, wit
 👍 If you already had an account, make sure you provide the teachers with that email address.   
 ⏳ If everyone is ready, we can move on to the next step.  
   
-### Setting up a Notebook Server
+## Setting up a Notebook Server
 💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
 
 You can navigate to https://bryn.climb.ac.uk/ and click on the "Notebook Servers" link on the left hand menu. On the right hand side of the screen, you will see a green button with "Launch notebook server". Click on the button, choose a standard server (not GPU) and wait for your notebook to be initialised.  
@@ -26,4 +26,20 @@ Once it's ready, you can click on the notebook link and it will open in a new br
 In the notebook launcher there are many options, we will choose Terminal to begin with.  
    
 ℹ️ Using the notebook means we don't need a terminal app to access the computing environment.  
-  
+
+## Installing tools on the Notebook server
+### geNomad
+We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).  
+In our Notebook, the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.  
+
+````{bash}
+mamba create -n genomad -c conda-forge -c bioconda genomad
+```` 
+To activate the environment and programme, type `conda activate genomad`.  
+You can now check whether the programme was installed well and is functioning by invoking the help message.
+
+````{bash}
+genomad --help
+```` 
+
+### Phanta
