@@ -1,4 +1,3 @@
-# Evergreen Viromics Workshop 2023
 This workshop was created by:
 - Evelien Adriaenssens
 - Andrea Telatin
