@@ -11,18 +11,20 @@ Support for the workshop was provided by the Evergreen meeting organisers and by
 
 ### Setting up a CLIMB-BIG-DATA account
 Each participant will need to set up an account on CLIMB-BIG-DATA.   
-One of the teaching staff will need to give you access to the workshop team, with an email address of your choice. You will then get an invite and can use that link to create an account on the CLIMB-BIG-DATA system. 
-⚠️ Creating an account requires 2-factor authentication so please make sure you have an authenticator app ready or can give your mobile phone number. 
-👍 If you already had an account, make sure you provide the teachers with that email address.  
-⏳ If everyone is ready, we can move on to the next step.
-
+   
+One of the teaching staff will need to give you access to the workshop team, with an email address of your choice. You will then get an invite and can use that link to create an account on the CLIMB-BIG-DATA system.  
+  
+⚠️ Creating an account requires 2-factor authentication so please make sure you have an authenticator app ready or can give your mobile phone number.  
+👍 If you already had an account, make sure you provide the teachers with that email address.   
+⏳ If everyone is ready, we can move on to the next step.  
+  
 ### Setting up a Notebook Server
 💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
 
 You can navigate to https://bryn.climb.ac.uk/ and click on the "Notebook Servers" link on the left hand menu. On the right hand side of the screen, you will see a green button with "Launch notebook server". Click on the button and wait for your notebook to be initialised.  
-Once it's ready, you can click on the notebook link and it will open in a new browser tab or window. 
+Once it's ready, you can click on the notebook link and it will open in a new browser tab or window.  
+   
+In the notebook launcher there are many options, we will choose Terminal to begin with.  
+   
+ℹ️ Using the notebook means we don't need a terminal app to access the computing environment.  
   
-In the notebook launcher there are many options, we will choose Terminal to begin with. 
-  
-ℹ️ Using the notebook means we don't need a terminal app to access the computing environment. 
-
