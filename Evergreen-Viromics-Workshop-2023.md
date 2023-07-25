@@ -42,4 +42,11 @@ You can now check whether the programme was installed well and is functioning by
 genomad --help
 ```` 
 
-### Phanta
+### CheckV
+[CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
+  
+````{bash}
+mamba install -c conda-forge -c bioconda checkv
+```` 
+
+
