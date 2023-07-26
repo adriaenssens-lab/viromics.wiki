@@ -6,15 +6,23 @@ This workshop was created by:
 
 Support for the workshop was provided by the Evergreen meeting organisers and by [CLIMB-BIG-DATA](https://www.climb.ac.uk/getting-started/).
 
+
 # Getting started
 
 ## Setting up a CLIMB-BIG-DATA account
+
 Each participant will need to set up an account on CLIMB-BIG-DATA.   
    
-One of the teaching staff will need to give you access to the workshop team, with an email address of your choice. You will then get an invite and can use that link to create an account on the CLIMB-BIG-DATA system.  
+One of the teaching staff will need to give you access to the workshop team,
+with an email address of your choice. 
+You will then get an invite and can use that link to create an account on the CLIMB-BIG-DATA system.  
   
-⚠️ Creating an account requires 2-factor authentication so please make sure you have an authenticator app ready or can give your mobile phone number.  
-👍 If you already had an account, make sure you provide the teachers with that email address.   
+⚠️ Creating an account requires 2-factor authentication, so please make sure you have an authenticator app ready 
+or can give your mobile phone number. The recommended app is [Authy](https://authy.com/), which allows you to keep your
+authentication codes readily available from your desktop too, or to easily migrate to a new phone / number should you need so.
+
+👍 If you already have an account, provide the teachers with that email address.   
+
 ⏳ If everyone is ready, we can move on to the next step.  
   
 ## Setting up a Notebook Server
@@ -53,15 +61,4 @@ mamba create -n checkv -c conda-forge -c bioconda checkv
 
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
-
-### MetaPop
-[MetaPop](https://github.com/metaGmetapop/metapop/) something about numerical ecology
-
-````{bash}
-conda create --name metapop python=3.7
-conda activate metapop
-conda config --set channel_priority false
-mamba install -y bcftools samtools prodigal numpy pysam r-ggrepel r-base r-data.table r-ggplot2 r-rcolorbrewer r-doparallel r-cowplot r-bit64 r-gggenes r-stringr r-vegan r-compositions r-pheatmap -c bioconda -c conda-forge -c r
-pip install metapop
-```` 
 
