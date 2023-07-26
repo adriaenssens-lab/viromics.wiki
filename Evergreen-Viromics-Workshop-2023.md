@@ -28,6 +28,8 @@ In the notebook launcher there are many options, we will choose Terminal to begi
 ℹ️ Using the notebook means we don't need a terminal app to access the computing environment.  
 
 ## Installing tools on the Notebook server
+Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
+
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).  
 In our Notebook, the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.  
@@ -49,4 +51,6 @@ genomad --help
 mamba install -c conda-forge -c bioconda checkv
 ```` 
 
+### Phanta
+[Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
 
