@@ -4,8 +4,12 @@ This workshop was created by:
 - Ryan Cook
 - Claire Elek
 
-Support for the workshop was provided by the Evergreen meeting organisers and by [CLIMB-BIG-DATA](https://www.climb.ac.uk/getting-started/).
+Support for the workshop was provided by the Evergreen meeting organisers and by
+[CLIMB-BIG-DATA](https://www.climb.ac.uk/getting-started/).
 
+CLIMB BIG DATA allows us to run the entire workshop from your browser, using
+Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
+more about the system, you can [check their documentation](https://docs.climb.ac.uk/).
 
 # Getting started
 
