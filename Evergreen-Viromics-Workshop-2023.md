@@ -66,6 +66,12 @@ mamba create -n checkv -c conda-forge -c bioconda checkv
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
 
+### Minimap2 and Samtools
+
+````{bash}
+mamba create -n mapping -c conda-forge -c bioconda minimap2 samtools
+````
+
 ### MetaPop
 [MetaPop](https://github.com/metaGmetapop/metapop/) something about numerical ecology
 
