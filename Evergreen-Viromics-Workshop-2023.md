@@ -48,7 +48,7 @@ genomad --help
 [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
   
 ````{bash}
-mamba install -c conda-forge -c bioconda checkv
+mamba create -n checkv -c conda-forge -c bioconda checkv
 ```` 
 
 ### Phanta
