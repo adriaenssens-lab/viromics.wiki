@@ -70,6 +70,8 @@ mamba create -n checkv -c conda-forge -c bioconda checkv
 
 ````{bash}
 mamba create -n mapping -c conda-forge -c bioconda minimap2 samtools
+conda activate mapping
+minimap2 -x sr -a -t 16 sequences.fa sample_X_R1.fq.gz sample_X_R2.fq.gz | samtools view -bS -F4 - | samtools sort -\@ 16 - -o sample_X.bam
 ````
 
 ### MetaPop
