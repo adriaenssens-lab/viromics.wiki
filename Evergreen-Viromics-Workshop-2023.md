@@ -83,6 +83,9 @@ Now remember to activate the environment and invoke the help message (similar to
 checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 8
 ````
 
+### De-replication to vOTUs
+It is commonplace in virome analyses to...
+
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
 
