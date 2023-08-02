@@ -31,6 +31,28 @@ the variables
 
 ## Instructions
 
+1) Activate the conda environment:
+
+``bash
+conda activate $PHANTA_ENV
+```
+
+2) You have a set of input FASTQ files in the following location. Using `ls` check how many datasets.
+
+```
+/shared/team/workshop/subset
+```
+
+3) We made a [script](https://gist.github.com/telatin/4f404fc7d677a73d662d3d9c80021ea4)
+to automate the execution of Phanta. If you correctly set $PHANTA_DB and $PHANTA_DIR it can be used as:
+
+```bash
+# Ensure you have the $WSUSER variable set or customise the output directory accordingly:
+run-phanta.py -i /shared/team/workshop/subset -o $WSUSER/phanta-output -w $WSUSER/phanta-conf
+```
+
+💡 You can add `--run` to start the pipeline, or copy the `snakemake` command to the terminal to manually launch it.
+
 
 
 ## Output files
@@ -46,6 +68,7 @@ git clone https://github.com/bhattlab/phanta.git
 cd phanta
 # To reproduce the tutorial
 git checkout b70f202
+export PHANTA_DIR=$PWD
 ```
 
 2) Create the [conda environment](https://telatin.github.io/microbiome-bioinformatics/Install-Miniconda/).
@@ -66,4 +89,5 @@ wget http://ab_phanta.os.scg.stanford.edu/Phanta_DBs/database_V1.tar.gz
 tar xzf database_V1.tar.gz
 # check the name of the directory just created:
 ls -l 
+export $PHANTA_DB=$PWD/
 ```
