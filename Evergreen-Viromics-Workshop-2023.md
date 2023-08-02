@@ -43,7 +43,8 @@ In the notebook launcher there are many options, we will choose Terminal to begi
 Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
 
 ### geNomad
-We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).  
+We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
+
 In our Notebook, the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.  
 
 ````{bash}
@@ -55,6 +56,10 @@ You can now check whether the programme was installed well and is functioning by
 ````{bash}
 genomad --help
 ```` 
+
+````{bash}
+genomad end-to-end [OPTIONS] INPUT OUTPUT DATABASE
+````
 
 ### CheckV
 [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
