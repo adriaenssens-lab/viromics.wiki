@@ -89,6 +89,28 @@ checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 8
 ### De-replication to vOTUs
 It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/).
 
+This might look daunting, but let's work through it one command at a time:
+
+First, create a blast+ database:
+````{bash}
+makeblastdb -in <my_seqs.fna> -dbtype nucl -out <my_db>
+````
+
+Next, use megablast from blast+ package to perform all-vs-all blastn of sequences:
+````{bash}
+blastn -query <my_seqs.fna> -db <my_db> -outfmt '6 std qlen slen' -max_target_seqs 10000 -o <my_blast.tsv> -num_threads 32
+````
+
+Next, calculate pairwise ANI by combining local alignments between sequence pairs:
+````{bash}
+anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
+````
+
+Finally, perform UCLUST-like clustering using the MIUVIG recommended-parameters (95% ANI + 85% AF):
+````{bash}
+aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
+````
+
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
 
