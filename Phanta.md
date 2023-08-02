@@ -33,7 +33,7 @@ the variables
 
 1) Activate the conda environment:
 
-``bash
+```bash
 conda activate $PHANTA_ENV
 ```
 
