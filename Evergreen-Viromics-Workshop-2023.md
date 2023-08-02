@@ -60,7 +60,7 @@ You can now check whether the programme was installed well and is functioning by
 genomad --help
 ```` 
 
-Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose):
+Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
 ````{bash}
 genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
 ````
@@ -71,12 +71,15 @@ conda deactivate
 When deactivating an environment you do not need to specify the name, this is only true when activating an environment.
 
 ### CheckV
-[CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
+Now that we have some predicted viruses, let's look at their completeness! [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
   
 ````{bash}
 mamba create -n checkv -c conda-forge -c bioconda checkv
 ```` 
-Now remember to activate the environment and invoke the help message (similar to geNomad above...)
+Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
+````{bash}
+checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 16
+````
 
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
