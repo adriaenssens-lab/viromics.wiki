@@ -53,7 +53,7 @@ run-phanta.py -i /shared/team/workshop/subset -o $WSUSER/phanta-output -w $WSUSE
 
 💡 You can add `--run` to start the pipeline, or copy the `snakemake` command to the terminal to manually launch it.
 
-🕐 It took 12 minutes to run when we tested it 
+🕐 It took 8-12 minutes to run when we tested it.
 
 ## Output files
 
