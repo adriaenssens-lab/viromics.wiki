@@ -64,6 +64,11 @@ Typical usage looks like this (remember to use `genomad --help` to look at the o
 ````{bash}
 genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
 ````
+When we're finished using this programme, we can deactivate the conda environment:
+````{bash}
+conda deactivate
+````
+When deactivating an environment you do not need to specify the name, this is only true when activating an environment.
 
 ### CheckV
 [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
