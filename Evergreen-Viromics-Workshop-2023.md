@@ -57,6 +57,7 @@ You can now check whether the programme was installed well and is functioning by
 genomad --help
 ```` 
 
+Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose):
 ````{bash}
 genomad end-to-end [OPTIONS] INPUT OUTPUT DATABASE
 ````
