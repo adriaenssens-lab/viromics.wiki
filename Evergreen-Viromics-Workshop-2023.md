@@ -45,7 +45,7 @@ So we don't all write on top of one another's files
 ## Finding the Input Files
 Where are these?
 
-## Installing tools on the Notebook server
+## Installing and Running Tools on the Notebook Server
 Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
 
 ### geNomad
