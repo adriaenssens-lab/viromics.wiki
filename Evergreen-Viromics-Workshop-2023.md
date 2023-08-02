@@ -71,7 +71,9 @@ conda deactivate
 When deactivating an environment you do not need to specify the name, this is only true when activating an environment.
 
 ### CheckV
-Now that we have some predicted viruses, let's look at their completeness! [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.  
+Now that we have some predicted viruses, let's look at their completeness! [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.
+
+We can once again install using mamba/conda as below:
   
 ````{bash}
 mamba create -n checkv -c conda-forge -c bioconda checkv
