@@ -111,6 +111,8 @@ Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters
 aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
 ````
 
+Then use of `awk` and `seqfu list` to grab the seqs we want
+
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
 
