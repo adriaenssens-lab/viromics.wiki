@@ -80,7 +80,7 @@ mamba create -n checkv -c conda-forge -c bioconda checkv
 ```` 
 Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
 ````{bash}
-checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 16
+checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 8
 ````
 
 ### Phanta
@@ -100,7 +100,7 @@ Remember to activate the environment and invoke the help menus as we have done p
 A typical minimap2 command looks like this:
 
 ````{bash}
-minimap2 -x sr -a -t 16 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
+minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
 ````
 
 There's a lot going on in this command (because it's actually three commands separated by pipes (`|`) :open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
@@ -119,3 +119,11 @@ conda config --set channel_priority false
 mamba install -y bcftools samtools prodigal numpy pysam r-ggrepel r-base r-data.table r-ggplot2 r-rcolorbrewer r-doparallel r-cowplot r-bit64 r-gggenes r-stringr r-vegan r-compositions r-pheatmap -c bioconda -c conda-forge -c r
 pip install metapop
 ```` 
+
+If you invoke the metapop help, or look at the documentation on their [GitHub](https://github.com/metaGmetapop/metapop), you will see that there are a lot of optional parameters. It's always a good idea to look at these to see what you might want to change.
+
+Typical usage looks like this:
+
+````{bash}
+metapop --input_samples </PATH/TO/DIRECTORY/WITH/BAMS> --reference </PATH/TO/VOTUS.FA> --output <OUTPUT_DIRECTORY> --threads 8
+````
