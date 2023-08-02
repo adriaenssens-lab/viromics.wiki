@@ -62,7 +62,7 @@ genomad --help
 
 Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose):
 ````{bash}
-genomad end-to-end [OPTIONS] INPUT OUTPUT DATABASE
+genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/DATABASE>
 ````
 
 ### CheckV
