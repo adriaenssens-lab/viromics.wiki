@@ -100,10 +100,10 @@ Remember to activate the environment and invoke the help menus as we have done p
 A typical minimap2 command looks like this:
 
 ````{bash}
-minimap2 -x sr -a -t 16 sequences.fa sample_X_R1.fq.gz sample_X_R2.fq.gz | samtools view -bS -F4 - | samtools sort -\@ 16 - -o sample_X.bam
+minimap2 -x sr -a -t 16 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
 ````
 
-There's a lot going on in this command (because it's actually three commands separated by pipes (the vertical lines `|`) :open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
+There's a lot going on in this command (because it's actually three commands separated by pipes (`|`) :open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
 
 ### MetaPop
 [MetaPop](https://github.com/metaGmetapop/metapop/) something about numerical ecology
