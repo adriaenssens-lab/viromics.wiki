@@ -42,14 +42,19 @@ In the notebook launcher there are many options, we will choose Terminal to begi
 ## Making our own Private Space...
 So we don't all write on top of one another's files
 
+## Finding the Input Files
+Where are these?
+
 ## Installing tools on the Notebook server
 Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
 
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
-In our Notebook, the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.  
+In our Notebook, the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.
 
+
+GeNomad can be installed as following:
 ````{bash}
 mamba create -n genomad -c conda-forge -c bioconda genomad
 ```` 
