@@ -10,6 +10,27 @@ for the bacterial component of the microbiome. Phanta is a profiler based on Kra
 
 ## How to use Phanta from the CLIMB Notebook
 
+For the Evergreen workshop, you will find:
+
+What        | Where
+------------|------------
+The program | `/shared/team/phanta`
+Database    | `/shared/team/phanta_dbs`
+Conda env   | `/shared/team/conda/telatin.workshopea/phanta_envs`
+
+Let's assign the repository directory and database directory to dedicated bash variables:
+
+```bash
+export PHANTA_DIR=/shared/team/phanta/
+export PHANTA_DB=/shared/team/phanta_dbs
+export PHANTA_ENV=/shared/team/conda/telatin.workshopea/phanta_envs
+```
+
+⚠️ If you open a new terminal, you will need to paste these three commands again to be able to invoke
+the variables
+
 ## Instructions
+
+
 
 ## Output files
