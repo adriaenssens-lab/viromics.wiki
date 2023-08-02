@@ -39,6 +39,9 @@ In the notebook launcher there are many options, we will choose Terminal to begi
    
 ℹ️ Using the notebook means we don't need a terminal app to access the computing environment.  
 
+## Making our own private space...
+So we don't all write on top of one another's files
+
 ## Installing tools on the Notebook server
 Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
 
