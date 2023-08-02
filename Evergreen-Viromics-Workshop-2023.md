@@ -62,7 +62,7 @@ genomad --help
 
 Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose):
 ````{bash}
-genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/DATABASE>
+genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
 ````
 
 ### CheckV
@@ -71,6 +71,7 @@ genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/DA
 ````{bash}
 mamba create -n checkv -c conda-forge -c bioconda checkv
 ```` 
+Now remember to activate the environment and invoke the help message (similar to geNomad above...)
 
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
