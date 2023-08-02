@@ -39,7 +39,7 @@ In the notebook launcher there are many options, we will choose Terminal to begi
    
 ℹ️ Using the notebook means we don't need a terminal app to access the computing environment.  
 
-## Making our own private space...
+## Making our own Private Space...
 So we don't all write on top of one another's files
 
 ## Installing tools on the Notebook server
