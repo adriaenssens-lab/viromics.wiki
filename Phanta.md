@@ -53,9 +53,33 @@ run-phanta.py -i /shared/team/workshop/subset -o $WSUSER/phanta-output -w $WSUSE
 
 💡 You can add `--run` to start the pipeline, or copy the `snakemake` command to the terminal to manually launch it.
 
-
+🕐 It took 12 minutes to run when we tested it 
 
 ## Output files
+
+In your designed output directory you will find two subdirectories:
+
+* **classification**, with individual kraken-style profile reports for each individual sample in your input dataset
+
+```text
+100.00	3897735	0	R	1	root
+99.16	3865187	0	D	10239	  Viruses
+99.16	3865187	0	D1	2731341	    Duplodnaviria
+99.16	3865187	0	K	2731360	      Heunggongvirae
+99.16	3865187	0	P	2731618	        Uroviricota
+99.16	3865187	0	C	2731619	          Caudoviricetes
+99.16	3865187	0	O	28883	            Caudovirales
+76.38	2976969	0	G	4000642	              mgv_g_4000642
+40.95	1595949	1595949	S	4054827	                OTU-67667
+20.10	783389	783389	S	4054814	                OTU-02192
+3.51	136939	136939	S	4054611	                OTU-66022
+```
+* **final_merged_outputs** with combined reports:
+   * counts.txt: provides the number of read (pairs) assigned to each taxon
+   * relative_read_abundance.txt: same as counts.txt but normalized out of the total number of reads in each sample that were ultimately assigned to any taxon during abundance estimation.
+   * relative_taxonomic_abundance.txt: similar to relative_read_abundance.txt but abundances are corrected for genome length. In addition, only species (and not higher taxonomic levels) are included in this report.
+
+
 
 ---
 
