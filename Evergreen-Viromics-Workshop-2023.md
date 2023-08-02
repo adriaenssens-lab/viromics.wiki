@@ -118,9 +118,6 @@ aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min
 
 Then use of `awk` and `seqfu list` to grab the seqs we want
 
-### Phanta
-[Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
-
 ### Minimap2 and Samtools
 The easiest way to define presence/absence of vOTUs within a sample and then estimate their abundance, is by mapping the reads back to the assembly. There are loads of mappers/aligners available ([BWA](https://github.com/lh3/bwa), [bowtie2](https://github.com/BenLangmead/bowtie2), and [bbmap](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/) to name a few), but we're going to use [Minimap2](https://github.com/lh3/minimap2). Whatever mapper you use, it's very likely that you'll use [samtools](https://github.com/samtools/samtools) to process the output. 
 
