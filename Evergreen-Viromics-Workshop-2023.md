@@ -50,7 +50,10 @@ In our Notebook, the package managers [conda](https://docs.conda.io/projects/con
 ````{bash}
 mamba create -n genomad -c conda-forge -c bioconda genomad
 ```` 
-To activate the environment and programme, type `conda activate genomad`.  
+As with any conda/mamba environment, you will need to activate the environment to use the programmes within: 
+````{bash}
+conda activate genomad
+````  
 You can now check whether the programme was installed well and is functioning by invoking the help message.
 
 ````{bash}
