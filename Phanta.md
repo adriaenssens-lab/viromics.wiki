@@ -10,7 +10,7 @@ for the bacterial component of the microbiome. Phanta is a profiler based on Kra
 
 ## How to use Phanta from the CLIMB Notebook
 
-For the Evergreen workshop, you will find:
+For the Evergreen workshop, you will find some all you need already downloaded, see the "Manual installation" section below if you want to install Phanta on your Linux machine
 
 What        | Where
 ------------|------------
@@ -34,3 +34,36 @@ the variables
 
 
 ## Output files
+
+---
+
+## Manual installation
+
+1) Clone the repository:
+
+```bash
+git clone https://github.com/bhattlab/phanta.git
+cd phanta
+# To reproduce the tutorial
+git checkout b70f202
+```
+
+2) Create the [conda environment](https://telatin.github.io/microbiome-bioinformatics/Install-Miniconda/).
+Assuming you are inside the Phanta installation directory:
+
+```bash
+conda config --set channel_priority false
+mamba env create -n phanta_env --file phanta_env.yaml 
+```
+
+3) Download the databases.
+
+Create a location for the database (assuming $PHANTA_DB) and
+
+```bash
+cd $PHANTA_DB
+wget http://ab_phanta.os.scg.stanford.edu/Phanta_DBs/database_V1.tar.gz
+tar xzf database_V1.tar.gz
+# check the name of the directory just created:
+ls -l 
+```
