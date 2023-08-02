@@ -53,7 +53,6 @@ We will be using geNomad to identify bacteriophages and plasmids in genome/micro
 
 In our Notebook, the package managers [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/getting-started.html) and [mamba](https://mamba.readthedocs.io/en/latest/user_guide/mamba.html) are already installed, so we can use them immediately.
 
-
 GeNomad can be installed as following:
 ````{bash}
 mamba create -n genomad -c conda-forge -c bioconda genomad
@@ -159,3 +158,6 @@ Typical usage looks like this:
 ````{bash}
 metapop --input_samples </PATH/TO/DIRECTORY/WITH/BAMS> --reference </PATH/TO/VOTUS.FA> --output <OUTPUT_DIRECTORY> --threads 8
 ````
+
+## Emergency, I can't Install Anything!!!
+Where are the environments just in case?
