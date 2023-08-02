@@ -87,7 +87,7 @@ checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 8
 ````
 
 ### De-replication to vOTUs
-It is commonplace in virome analyses to...
+It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/).
 
 ### Phanta
 [Phanta](https://github.com/bhattlab/phanta/) is a tool based on [Kraken2](https://github.com/DerrickWood/kraken2/tree/master) that predicts the abundance/proportions of viral taxa within virome sample(s).
