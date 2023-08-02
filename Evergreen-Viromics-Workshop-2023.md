@@ -70,7 +70,7 @@ genomad --help
 
 Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
 ````{bash}
-genomad end-to-end [OPTIONS] <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
+genomad end-to-end --cleanup <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
 ````
 When we're finished using this programme, we can deactivate the conda environment:
 ````{bash}
