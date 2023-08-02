@@ -105,8 +105,12 @@ minimap2 -x sr -a -t 16 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | 
 
 There's a lot going on in this command (because it's actually three commands separated by pipes (`|`) :open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
 
+The alignments will be saved in BAM files. You should look up what BAM files are and what the difference is between BAM and SAM...
+
 ### MetaPop
-[MetaPop](https://github.com/metaGmetapop/metapop/) something about numerical ecology
+Now that we have our BAM files, let's do something with them! We can look at the alignments to work out which vOTUs are present in which samples, and estimate their relative abundance. Luckily for us, there's an automated tool for this: [MetaPop](https://github.com/metaGmetapop/metapop/).
+
+MetaPop can be installed as below:
 
 ````{bash}
 conda create --name metapop python=3.7
