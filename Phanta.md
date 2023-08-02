@@ -39,7 +39,7 @@ conda activate $PHANTA_ENV
 
 2) You have a set of input FASTQ files in the following location. Using `ls` check how many datasets.
 
-```
+```text
 /shared/team/workshop/subset
 ```
 
