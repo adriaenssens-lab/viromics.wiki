@@ -79,6 +79,12 @@ In your designed output directory you will find two subdirectories:
    * relative_read_abundance.txt: same as counts.txt but normalized out of the total number of reads in each sample that were ultimately assigned to any taxon during abundance estimation.
    * relative_taxonomic_abundance.txt: similar to relative_read_abundance.txt but abundances are corrected for genome length. In addition, only species (and not higher taxonomic levels) are included in this report.
 
+:bulb: From the Climb notebook you can easily preview TSV files double clicking on them from the side bar. TXT files won't be rendered as tables though, so you can
+
+```bash
+# Fisrst, `cd` into the directory containing the output files
+for i in *.txt; do mv $i ${i/.txt/.tsv}; done
+```
 ## Plotting the individual reports
 
 MultiQC can produce an HTML plot out of Kraken2 reports. You can find MultiQC installed in the `bio` environment
