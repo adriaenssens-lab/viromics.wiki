@@ -40,7 +40,16 @@ In the notebook launcher there are many options, we will choose Terminal to begi
 ℹ️ Using the notebook means we don't need a terminal app to access the computing environment.  
 
 ## Making our own Private Space...
-So we don't all write on top of one another's files
+
+Create a directory for your output files in `/shared/team/users/`. To easily recall your path, we will set a bash
+variable called `WSUSER` (for Workshop User), and then use it to create the directory:
+
+```bash
+export WSUSER=/shared/team/users/andrea.telatin/
+mkdir $WSUSER
+```
+
+We also created some other handy variables which you can load by:
 
 ````{bash}
 source ~/shared-team/.workshop
