@@ -27,7 +27,7 @@ export PHANTA_ENV=/shared/team/conda/telatin.workshopea/phanta_envs
 ```
 
 ⚠️ If you open a new terminal, you will need to paste these three commands again to be able to invoke
-the variables
+the variables, or simply `source /shared/team/.workshop` to get everything done
 
 ## Instructions
 
