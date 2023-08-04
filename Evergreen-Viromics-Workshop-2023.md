@@ -87,7 +87,7 @@ mamba create -n checkv -c conda-forge -c bioconda checkv
 ```` 
 Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
 ````{bash}
-checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -t 8
+checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -d </PATH/TO/CHECKV/DB> -t 8
 ````
 
 ### De-replication to vOTUs
