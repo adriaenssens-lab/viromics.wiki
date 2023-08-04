@@ -79,7 +79,21 @@ In your designed output directory you will find two subdirectories:
    * relative_read_abundance.txt: same as counts.txt but normalized out of the total number of reads in each sample that were ultimately assigned to any taxon during abundance estimation.
    * relative_taxonomic_abundance.txt: similar to relative_read_abundance.txt but abundances are corrected for genome length. In addition, only species (and not higher taxonomic levels) are included in this report.
 
+## Plotting the individual reports
 
+MultiQC can produce an HTML plot out of Kraken2 reports. You can find MultiQC installed in the `bio` environment
+
+```
+conda activate /shared/team/conda/telatin.workshopea/bio
+
+```
+
+then you can run 
+```
+multiqc -o OUTPUT_DIR /PATH/TO/FILES
+```
+
+You can see an [example output](https://workshopea-evergreen.s3.climb.ac.uk/multiqc_report.html).
 
 ---
 
