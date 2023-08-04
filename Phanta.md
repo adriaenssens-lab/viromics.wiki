@@ -37,14 +37,21 @@ the variables, or simply `source /shared/team/.workshop` to get everything done
 conda activate $PHANTA_ENV
 ```
 
-2) You have a set of input FASTQ files in the following location. Using `ls` check how many datasets.
+:bulb: if the command doesn't work, it's likely because your current terminal does not have a `$PHANTA_ENV` variable set. This is the right time to fix it by `source /shared/team/.workshop` 
+
+2) You have a set of input FASTQ files in the following location. Using `ls`, check how many datasets.
 
 ```text
 /shared/team/workshop/subset
 ```
+:bulb: Paired-end sequencing produces two files per sample
 
 3) We made a [script](https://gist.github.com/telatin/4f404fc7d677a73d662d3d9c80021ea4)
-to automate the execution of Phanta. If you correctly set $PHANTA_DB and $PHANTA_DIR it can be used as:
+to automate the execution of Phanta. 
+
+You need to specify an output directory in your tidy space, otherwise you might interfere with other's work
+
+If you correctly set `$PHANTA_DB` and `$PHANTA_DIR` it can be used as:
 
 ```bash
 # Ensure you have the $WSUSER variable set or customise the output directory accordingly:
@@ -57,7 +64,7 @@ run-phanta.py -i /shared/team/workshop/subset -o $WSUSER/phanta-output -w $WSUSE
 
 ## Output files
 
-In your designed output directory you will find two subdirectories:
+In your designed output directory, you will find two subdirectories:
 
 * **classification**, with individual kraken-style profile reports for each individual sample in your input dataset
 
