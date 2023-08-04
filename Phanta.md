@@ -55,11 +55,11 @@ If you correctly set `$PHANTA_DB` and `$PHANTA_DIR` it can be used as:
 
 ```bash
 # Ensure you have the $WSUSER variable set or customise the output directory accordingly:
-run-phanta.py -i /shared/team/inputs/reads/ -o $WSUSER/phanta-output -w $WSUSER/phanta-conf
+run-phanta.py -c 8 -i /shared/team/inputs/reads/ -o $WSUSER/phanta-output -w $WSUSER/phanta-conf
 ```
 
 Where:
-
+- `-c` specifies the number of cores 
 - `-i` points to the folder with the FASTQ files (will autodetect paired ends thanks to the _R1 and _R2 tags)
 - `-o` is the output of Phanta
 - `-w` is a directory where the launcher will save the configuration files
