@@ -42,7 +42,7 @@ conda activate $PHANTA_ENV
 2) You have a set of input FASTQ files in the following location. Using `ls`, check how many datasets.
 
 ```text
-/shared/team/workshop/subset
+/shared/team/inputs/reads/
 ```
 :bulb: Paired-end sequencing produces two files per sample
 
@@ -55,8 +55,15 @@ If you correctly set `$PHANTA_DB` and `$PHANTA_DIR` it can be used as:
 
 ```bash
 # Ensure you have the $WSUSER variable set or customise the output directory accordingly:
-run-phanta.py -i /shared/team/workshop/subset -o $WSUSER/phanta-output -w $WSUSER/phanta-conf
+run-phanta.py -i /shared/team/inputs/reads/ -o $WSUSER/phanta-output -w $WSUSER/phanta-conf
 ```
+
+Where:
+
+- `-i` points to the folder with the FASTQ files (will autodetect paired ends thanks to the _R1 and _R2 tags)
+- `-o` is the output of Phanta
+- `-w` is a directory where the launcher will save the configuration files
+- run it with `--help` to see the other options and defaults
 
 💡 You can add `--run` to start the pipeline, or copy the `snakemake` command to the terminal to manually launch it.
 
