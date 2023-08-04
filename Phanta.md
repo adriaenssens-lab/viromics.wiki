@@ -15,14 +15,14 @@ For the Evergreen workshop, you will find some all you need already downloaded, 
 What        | Where
 ------------|------------
 The program | `/shared/team/phanta`
-Database    | `/shared/team/phanta_dbs`
+Database    | `/shared/team/db/phanta_dbs`
 Conda env   | `/shared/team/conda/telatin.workshopea/phanta_envs`
 
 Let's assign the repository directory and database directory to dedicated bash variables:
 
 ```bash
 export PHANTA_DIR=/shared/team/phanta/
-export PHANTA_DB=/shared/team/phanta_dbs
+export PHANTA_DB=/shared/team/db/phanta_dbs/unmasked_db_v1
 export PHANTA_ENV=/shared/team/conda/telatin.workshopea/phanta_envs
 ```
 
