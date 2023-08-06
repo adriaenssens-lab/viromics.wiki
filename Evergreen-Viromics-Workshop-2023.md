@@ -135,12 +135,12 @@ blastn -query <my_seqs.fna> -db <my_db> -outfmt '6 std qlen slen' -max_target_se
 
 Next, calculate pairwise ANI by combining local alignments between sequence pairs:
 ````{bash}
-anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
+python /shared/team/scripts/anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
 ````
 
 Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
 ````{bash}
-aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
+python /shared/team/scripts/aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
 ````
 
 Then use of `awk` and `seqfu list` to grab the seqs we want
