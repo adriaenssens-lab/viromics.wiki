@@ -73,6 +73,11 @@ And reads in fastq format:
 /shared/team/inputs/assembly/reads/*.fq.gz
 ````
 
+And the databases for programems (e.g. genomad) can be found in here:
+````{bash}
+/shared/team/db
+````
+
 ## Installing and Running Tools on the Notebook Server
 Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
 
