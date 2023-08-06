@@ -176,4 +176,8 @@ metapop --input_samples </PATH/TO/DIRECTORY/WITH/BAMS> --reference </PATH/TO/VOT
 ````
 
 ## Emergency, I can't Install Anything!!!
-Where are the environments just in case?
+Sometimes installing the same programme isn't always simple, and unpinned dependencies can break an installation in a matter of days. Just in case, we have some pre-prepared environments that you can activate as such:
+
+````{bash}
+conda activate /shared/team/conda/telatin.workshopea/phanta_envs
+````
