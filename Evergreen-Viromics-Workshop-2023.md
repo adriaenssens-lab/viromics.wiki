@@ -148,9 +148,10 @@ Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied colu
 awk '{print $1}' my_clusters.tsv >my_vOTUs.txt
 ````
 
-
-
-Then use of `awk` and `seqfu list` to grab the seqs we want
+We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed! This will take a list of sequence IDs and extract the matching seqs from a fasta file:
+```{bash}
+seqfu list my_vOTUs.txt genomad_viruses.fna >my_vOTUs.fa
+````
 
 
 ### Minimap2 and Samtools
