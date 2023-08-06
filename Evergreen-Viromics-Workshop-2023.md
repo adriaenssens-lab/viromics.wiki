@@ -143,6 +143,13 @@ Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters
 python /shared/team/scripts/aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
 ````
 
+Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
+````{bash}
+awk '{print $1}' my_clusters.tsv >my_vOTUs.txt
+````
+
+
+
 Then use of `awk` and `seqfu list` to grab the seqs we want
 
 
