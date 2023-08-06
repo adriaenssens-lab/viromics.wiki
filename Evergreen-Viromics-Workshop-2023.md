@@ -21,7 +21,7 @@ One of the teaching staff will need to give you access to the workshop team,
 with an email address of your choice. 
 You will then get an invite and can use that link to create an account on the CLIMB-BIG-DATA system.  
 
-Add your contact details to the [Evergreen 2023 Viromics Workshop sigh-up sheet](https://docs.google.com/spreadsheets/d/1neQJzN9BPkTXOINLlLiEq9feE5R-IvdalYcEVLa1Auk/edit?usp=sharing), so we don't make typos in your email address.
+Add your contact details to the [Evergreen 2023 Viromics Workshop sign-up sheet](https://docs.google.com/spreadsheets/d/1neQJzN9BPkTXOINLlLiEq9feE5R-IvdalYcEVLa1Auk/edit?usp=sharing), so we don't make typos in your email address.
   
 ⚠️ Creating an account requires 2-factor authentication, so please make sure you have an authenticator app ready 
 or can give your mobile phone number. The recommended app is [Authy](https://authy.com/), which allows you to keep your
