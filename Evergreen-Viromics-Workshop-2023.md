@@ -79,7 +79,7 @@ And the databases for programmes (e.g. genomad) can be found in here:
 ````
 
 ## Installing and Running Tools on the Notebook Server
-Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
+Most bioinformatic programmes aren't a single stand alone tool, they're built on top of other programmes and libraries. Because these additional programmes/libraries are essential for the programme to run, they're called "dependencies". The version of these dependencies can vary from programme to programme. For example, programme x may need samtools v1.2.0 to be able to run, but programme y may need samtools v0.9.3 and programme y may be unable to run with samtools v1.2.0. For this reason, many bioinformatic tools are installed using a package manager. The most widely used are conda and mamba. These are helpful managers which install the specific versions you need and save them into their own space (an "environment"). We can then "activate" this environment, so our system knows where to grab the correct versions of the dependencies. This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
 
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
