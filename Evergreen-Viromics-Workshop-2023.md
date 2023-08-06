@@ -70,7 +70,7 @@ This includes a co-assembly:
 
 And reads in fastq format:
 ````{bash}
-/shared/team/inputs/assembly/reads/*.fq.gz
+/shared/team/inputs/reads/*.fq.gz
 ````
 
 And the databases for programmes (e.g. genomad) can be found in here:
