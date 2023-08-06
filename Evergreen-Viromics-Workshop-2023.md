@@ -58,7 +58,20 @@ source ~/shared-team/.workshop
 ````
 
 ## Finding the Input Files
-Where are these?
+The files we're using for this workshop are a real dataset of three human gut viromes. All of the files can be found here:
+````{bash}
+/shared/team/inputs
+````
+
+This includes a co-assembly:
+````{bash}
+/shared/team/inputs/assembly/human_gut_assembly.fa
+````
+
+And reads in fastq format:
+````{bash}
+/shared/team/inputs/assembly/reads/*.fq.gz
+````
 
 ## Installing and Running Tools on the Notebook Server
 Maybe something about the importance of different environments and how we'll have a different environment for each programme, managed by conda/mamba
