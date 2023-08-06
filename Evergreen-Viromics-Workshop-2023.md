@@ -73,7 +73,7 @@ And reads in fastq format:
 /shared/team/inputs/assembly/reads/*.fq.gz
 ````
 
-And the databases for programems (e.g. genomad) can be found in here:
+And the databases for programmes (e.g. genomad) can be found in here:
 ````{bash}
 /shared/team/db
 ````
