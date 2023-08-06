@@ -119,7 +119,7 @@ checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -d </PATH/TO/
 ````
 
 ### De-replication to vOTUs
-It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/).
+It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
 
 This might look daunting, but let's work through it one command at a time:
 
