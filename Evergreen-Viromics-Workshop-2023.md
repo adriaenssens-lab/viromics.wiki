@@ -11,6 +11,13 @@ CLIMB BIG DATA allows us to run the entire workshop from your browser, using
 Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
 more about the system, you can [check their documentation](https://docs.climb.ac.uk/).
 
+
+***
+⚠️ The workshop is done and this documentation is no longer updated or supported. Feel free to use this workshop as an inspiration. The tools we used here may have received updates in the meantime, so please read the documentation for each tool. 
+
+***
+
+
 # Getting started
 
 ## Setting up a CLIMB-BIG-DATA account
