@@ -19,6 +19,15 @@ This workshop was created by:
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
+GeNomad utilises an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset.
+
+There are 5 stages to the geNomad framework:
+1) alignment-free classification in the sequence branch
+2) sequence annotation and gene-based classification in the marker branch
+3) aggregation of the branch scores
+4) score calibration
+5) output generation
+
 GeNomad can be installed as following:
 ````{bash}
 mamba create -n genomad -c conda-forge -c bioconda genomad
