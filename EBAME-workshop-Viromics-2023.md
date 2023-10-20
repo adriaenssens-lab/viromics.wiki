@@ -41,7 +41,11 @@ You can now check whether the programme was installed well and is functioning by
 ````{bash}
 genomad --help
 ```` 
+Fist, we need to download the database to our current directory
 
+````{bash}
+genomad download-database .
+```` 
 Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
 ````{bash}
 genomad end-to-end --cleanup --threads 8 <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
