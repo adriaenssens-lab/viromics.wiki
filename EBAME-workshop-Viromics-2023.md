@@ -19,7 +19,7 @@ This workshop was created by:
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
-GeNomad utilises an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the publication [here](https://www.nature.com/articles/s41587-023-01953-y)
+GeNomad utilises an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the [publication](https://www.nature.com/articles/s41587-023-01953-y).
 
 GeNomad can be installed as following:
 ````{bash}
