@@ -41,7 +41,7 @@ You can now check whether the programme was installed well and is functioning by
 ````{bash}
 genomad --help
 ```` 
-Fist, we need to download the database to our current directory
+Fist, we need to download the database to a directory (we will need to use the absolute path to the database in the next step!)
 
 ````{bash}
 genomad download-database .
