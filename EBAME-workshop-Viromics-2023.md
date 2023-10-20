@@ -46,7 +46,7 @@ Fist, we need to download the database to a directory (we will need to use the a
 ````{bash}
 genomad download-database .
 ```` 
-Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
+Use the end-to-end command to run the full geNomad pipeline (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
 ````{bash}
 genomad end-to-end --cleanup --threads 8 <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
 ````
