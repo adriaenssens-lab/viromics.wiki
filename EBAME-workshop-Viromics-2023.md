@@ -1,6 +1,5 @@
 # Viromics workshop 
 
- 
 
 In this workshop  you will try to run:
 
@@ -27,7 +26,7 @@ source ~/.bashrc
   1. Check you are on an EBAME VM
   2. Install some packages with apt, including `visidata` is a tool to visualise tabular data (tsv, csv).
   3. Install a configuration profile for GNU Screen
-  4. Make a `$VIROME`` variable to quickly find our data
+  4. Make a `$VIROME` variable to quickly find our data
 
 </details>
 
@@ -35,7 +34,8 @@ source ~/.bashrc
 
 ### Our dataset
 
-All the files required for this workshop are in the `/ifb/data/public/teachdata/ebame-2023/virome/` directory. The `$VIROME` variable is already set to this directory, so you can use it to quickly access the data.
+All the files required for this workshop are in the `/ifb/data/public/teachdata/ebame-2023/virome/` directory. 
+The `$VIROME` variable is already set to this directory, so you can use it to quickly access the data. 
 
 We have three Illumina shotgun sequencing experiments from VLP enriched samples coming from human guts.
 We performed a co-assembly.
@@ -110,7 +110,7 @@ First, you should download the database, but we already have it in our VMs at `$
 
 
 <details>
-  <summary>:bulb: How to download</summary>
+  <summary>:info: [SKIP] How to download "at home"</summary>
   
   If you install geNomad on your own computer, you can download the database with the following command:
 
@@ -208,12 +208,9 @@ Now remember to activate the environment and invoke the help message (similar to
 
 </details>
 
-```bash
-
-```
 
 
-### [SKIP] De-replication to vOTUs
+### :warning: [SKIP] De-replication to vOTUs
 
 It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
 
@@ -265,6 +262,9 @@ seqfu list my_vOTUs.txt genomad_viruses.fna >my_vOTUs.fa
 
 The easiest way to define presence/absence of vOTUs within a sample and then estimate their abundance, 
 is by mapping the reads back to the assembly. 
+
+:pencil2: How can we use the BAM files?  We can use automatic tools (like MetaPop) or ... create an Anvi'o database!
+
 There are loads of mappers/aligners available ([BWA](https://github.com/lh3/bwa), [bowtie2](https://github.com/BenLangmead/bowtie2), and [bbmap](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/) to name a few), 
 but we're going to use [Minimap2](https://github.com/lh3/minimap2). 
 Whatever mapper you use, it's very likely that you'll use [samtools](https://github.com/samtools/samtools) to process the output. 
