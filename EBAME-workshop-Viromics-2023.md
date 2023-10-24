@@ -112,7 +112,7 @@ First, you should download the database, but we already have it in our VMs at `$
 
 
 <details>
-  <summary>:info: [SKIP] How to download "at home"</summary>
+  <summary>:information_source: [SKIP] How to download "at home"</summary>
   
   If you install geNomad on your own computer, you can download the database with the following command:
 
@@ -121,6 +121,7 @@ First, you should download the database, but we already have it in our VMs at `$
   ```
  
   The `.` means "download the database in the current directory": you can change it to a different path if you want.
+
 </details>
 
 
