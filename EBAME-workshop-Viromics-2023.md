@@ -210,7 +210,9 @@ Now remember to activate the environment and invoke the help message (similar to
 
 
 
-### :warning: [SKIP] De-replication to vOTUs
+### [SKIP] De-replication to vOTUs
+
+> :warning: Do not do this section at EBAME8
 
 It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
 
