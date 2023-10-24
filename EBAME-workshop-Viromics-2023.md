@@ -1,34 +1,6 @@
 # Viromics workshop 
 
-
-:pencil2: Some questions:
-
-* How many sequences are there in the assembly? What is its N50?
-* How many reads do we have in our samples?
-
-
-
-<details>
-  <summary>:green_book: Answers</summary>
-  
-  ### How many sequences in a FASTA file
-  With bash, you can count the ">" like:
-  ```bash
-  grep -c ">" $VIROME/human_gut_assembly.fa
-  ```
-
-  Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) (to get the N50 too):
-  ```bash
-  seqfu -bnt $VIROME/human_gut_assembly.fa
-  ```
-
-  ### How many reads in FASTQ files?
-  A quick way is to count the lines and divide them by four, or count the lines being "+":
-  ```bash
-  cat $VIROME/reads/sample_01_R1.fq.gz | gzip -dc | grep -cw "+"
-  ```
-</details>
-
+ 
 
 In this workshop  you will try to run:
 
