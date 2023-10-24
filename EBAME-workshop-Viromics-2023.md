@@ -31,6 +31,8 @@ source ~/.bashrc
 </details>
 
 
+:warning: if the connection to a remote machine drops, the running programs will be terminated. 
+See a small tutorial on [GNU screen](https://github.com/telatin/learn_bash/wiki/Using-%22screen%22) on how to manage this problem.
 
 ### Our dataset
 
