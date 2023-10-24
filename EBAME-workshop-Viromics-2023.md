@@ -1,148 +1,371 @@
 # Viromics workshop 
 
-This workshop was created by:
+
+:pencil2: Some questions:
+
+* How many sequences are there in the assembly? What is its N50?
+* How many reads do we have in our samples?
+
+
+
+<details>
+  <summary>:green_book: Answers</summary>
+  
+  ### How many sequences in a FASTA file
+  With bash, you can count the ">" like:
+  ```bash
+  grep -c ">" $VIROME/human_gut_assembly.fa
+  ```
+
+  Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) (to get the N50 too):
+  ```bash
+  seqfu -bnt $VIROME/human_gut_assembly.fa
+  ```
+
+  ### How many reads in FASTQ files?
+  A quick way is to count the lines and divide them by four, or count the lines being "+":
+  ```bash
+  cat $VIROME/reads/sample_01_R1.fq.gz | gzip -dc | grep -cw "+"
+  ```
+</details>
+
+
+In this workshop  you will try to run:
+
+1. **geNomad**, a virus mining tool (a program which aims at identifying viral contigs from a metagenome assembly)
+2. Assess the quality of the predicted viruses with **checkv**
+3. Dereplicate the viral contigs (vOTUs). This step is particularly important when you want to combine the output of multiple miners, which will likely independently identify a set oc contigs as viral
+
+### Setup your VM
+
+Using Ubuntu 22 image, we can install some utilities with the following command:
+
+```bash   
+curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/d68a970dc182a87c27577c48e1dceaed2e373453/setup_vm.sh | bash
+
+conda init bash
+
+source ~/.bashrc
+```
+
+<details>
+  <summary>What is this script doing?</summary>
+  
+  The script will:
+  1. Check you are on an EBAME VM
+  2. Install some packages with apt, including `visidata` is a tool to visualise tabular data (tsv, csv).
+  3. Install a configuration profile for GNU Screen
+  4. Make a `$VIROME`` variable to quickly find our data
+
+</details>
+
+
+
+### Our dataset
+
+All the files required for this workshop are in the `/ifb/data/public/teachdata/ebame-2023/virome/` directory. The `$VIROME` variable is already set to this directory, so you can use it to quickly access the data.
+
+We have three Illumina shotgun sequencing experiments from VLP enriched samples coming from human guts.
+We performed a co-assembly.
+
+You have three paired-end Illumina FASTQ files in this directory:
+* `$VIROME/reads/`
+
+And a single co-assembly of them:
+* `$VIROME/human_gut_assembly.fa`
+
+:pencil2: Some questions:
+
+* How many sequences are there in the assembly? What is its N50?
+* How many reads do we have in our samples?
+
+
+
+<details>
+  <summary>:green_book: Answers</summary>
+  
+  ### How many sequences in a FASTA file
+  With bash, you can count the ">" like:
+  ```bash
+  grep -c ">" $VIROME/human_gut_assembly.fa
+  ```
+
+  Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) (to get the N50 too):
+  ```bash
+  seqfu -bnt $VIROME/human_gut_assembly.fa
+  ```
+
+  ### How many reads in FASTQ files?
+  A quick way is to count the lines and divide them by four, or count the lines being "+":
+  ```bash
+  cat $VIROME/reads/sample_01_R1.fq.gz | gzip -dc | grep -cw "+"
+  ```
+</details>
+
+
+
+### geNomad
+
+We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. 
+The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
+
+GeNomad utilises an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the [publication](https://www.nature.com/articles/s41587-023-01953-y).
+
+#### Installation
+
+GeNomad can be installed as following:
+
+```bash
+mamba create -n genomad --yes \
+ -c conda-forge -c bioconda \
+ genomad
+```
+
+As with any conda/mamba environment, you will need to activate the environment to use the programmes within: 
+
+```bash
+conda activate genomad
+```
+
+You can now check whether the programme was installed well and is functioning by invoking the help message.
+
+```bash
+genomad --help
+```
+
+First, you should download the database, but we already have it in our VMs at `$VIROME/db/genomad_db/`.
+
+
+
+<details>
+  <summary>:bulb: How to download</summary>
+  
+  If you install geNomad on your own computer, you can download the database with the following command:
+
+  ```bash
+  genomad download-database .
+  ```
+ 
+  The `.` means "download the database in the current directory": you can change it to a different path if you want.
+</details>
+
+
+geNomad has a set of modules, which combined compose the whole workflow. The modules are:
+
+*  **geNomad annotate** will perform gene calling in the input sequences and annotate the predicted proteins with geNomad's markers.    
+*  **geNomad find-proviruses** will find putative proviral regions within the input sequences.
+*  **geNomad marker-classification** will classify the input sequences into chromosome, plasmid, or virus based on the presence of geNomad markers and other gene-related features. 
+*  **geNomad nn-classification** will classify the input sequences into chromosome, plasmid, or virus based on the nucleotide sequence.   
+*  **geNomad aggregated-classification** will aggregate the results of the *marker-classification* and *nn-classification*  modules to classify the input sequences into chromosome, plasmid, or virus. 
+*  **geNomad summary** will summarize the results across modules into a classification report.
+
+
+We will use the `end-to-end` command to run the full geNomad pipeline
+(remember to use `genomad --help` to look at the options/parameters you can choose,
+and remember to modify the command to suit your own inputs, outputs and desired options).
+
+To run genomad you will need:
+
+1. The assembly (FASTA file)
+2. The database directory
+
+and you need to specify the output directory of course. 
+
+
+:pencil2: Try to create the command using `genomad end-to-end --help` to see the manual
+
+<details>
+  <summary>:green_book: Answer</summary>
+  
+  ```bash
+  genomad end-to-end $VIROME/co-assembly/human_gut_assembly.fa ~/genomad-out  $VIROME/db/genomad_db/ -t 8
+  ```
+
+  The parameters are `<ASSEMBLY>`, `<OUTPUT_DIR>`, `<DB_DIR>`, `-t` for the number of threads.
+
+</details>
+
+:eyes: Check the information printed on the screen. At the end geNomad will tell where the important files are!
+
+
+:pencil2: What file contains the predicted viral genomes? How many sequences are there?
+
+<details>
+  <summary>:green_book: Answer</summary>
+  
+  ```bash
+  seqfu stats -nbt ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna
+  ```
+
+</details>
+
+
+When we're finished using this programme, we can deactivate the conda environment:
+
+```bash
+conda deactivate
+```
+
+Note that when deactivating an environment you do not need to specify the name, this is only true when activating an environment.
+
+### CheckV
+
+Now that we have some predicted viruses, let's look at their completeness! 
+[CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess 
+the quality and completeness of viral genomes assembled from viromes/metagenomes.
+
+We can once again install using mamba/conda as below:
+  
+
+```bash
+mamba create -n checkv -c conda-forge -c bioconda checkv
+```
+
+Now remember to activate the environment and invoke the help message (similar to geNomad above...). 
+
+:pencil2: Try to create to run checkv on the predicted viruses from geNomad.
+
+<details>
+  <summary>:green_book: Answer</summary>
+  
+  ```bash
+  checkv end_to_end ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna ~/checkv-out -d $VIROME/db/checkv-db-v1.5/ -t 8
+  ```
+
+  The parameters are `<ASSEMBLY>`, `<OUTPUT_DIR>`, `-d <DB_DIR>`, `-t` for the number of threads.
+
+</details>
+
+```bash
+
+```
+
+
+### [SKIP] De-replication to vOTUs
+
+It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
+
+This might look daunting, but let's work through it one command at a time:
+
+First, create a blast+ database:
+
+```bash
+makeblastdb -in <my_seqs.fna> -dbtype nucl -out <my_db>
+```
+
+
+Next, use megablast from blast+ package to perform all-vs-all blastn of sequences:
+
+```bash
+blastn -query <my_seqs.fna> -db <my_db> -outfmt '6 std qlen slen' -max_target_seqs 10000 -out <my_blast.tsv> -num_threads 8
+```
+
+
+Next, calculate pairwise ANI by combining local alignments between sequence pairs:
+
+```bash
+python /shared/team/scripts/anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
+```
+
+
+Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
+
+```bash
+python /shared/team/scripts/aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
+```
+
+
+Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
+
+```bash
+awk '{print $1}' my_clusters.tsv >my_vOTUs.txt
+```
+
+
+We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed! This will take a list of sequence IDs and extract the matching seqs from a fasta file:
+```{bash}
+seqfu list my_vOTUs.txt genomad_viruses.fna >my_vOTUs.fa
+```
+
+
+
+### Minimap2 and Samtools
+
+The easiest way to define presence/absence of vOTUs within a sample and then estimate their abundance, 
+is by mapping the reads back to the assembly. 
+There are loads of mappers/aligners available ([BWA](https://github.com/lh3/bwa), [bowtie2](https://github.com/BenLangmead/bowtie2), and [bbmap](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/) to name a few), 
+but we're going to use [Minimap2](https://github.com/lh3/minimap2). 
+Whatever mapper you use, it's very likely that you'll use [samtools](https://github.com/samtools/samtools) to process the output. 
+
+Here you can create an environment with both minimap2 and samtools installed:
+
+:bulb: When mapping against a subset of contigs, you might want to increase the stringency of the mapping. We won't change the defaults in this tutorial.
+
+```bash
+mamba create -n mapping \
+  -c conda-forge -c bioconda\
+  minimap2 samtools
+```
+
+
+Remember to activate the environment and invoke the help menus as we have done previously. This is a great way to test that you're in the correct environment and your programmes have installed successfully.
+
+A typical minimap2 command looks like this:
+
+
+```bash
+minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz>  > output.sam 
+```
+
+To produce the sorted bam file, we can pipe the output directly to samtools:
+
+```bash
+minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -@ 8 -o <sample_X.bam> -
+```
+
+There's a lot going on in this command (because it's actually three commands separated by pipes (`|`) :open_mouth:),
+be sure to look up what pipes are, and what the minimap2 parameters might be doing.
+
+The alignments will be saved in BAM files. You should look up what BAM files are and what the difference is between BAM and SAM...
+
+
+:pencil2: Now try yourself
+
+* Create a directory where to store the alignments (eg. `~/bams/`)
+* Use the structure of the above command to map the reads from sample_01 to the vOTUs you created earlier.
+* Optionally, map all the other samples
+
+
+
+<details>
+  <summary>:green_book: Answers</summary>
+  
+  You can process the files manually:
+  ```bash
+  mkdir -p ~/bams/
+  VOTUS=~/checkv-out/viruses.fna
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_01_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_1.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_02_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_02_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
+  ```
+</details>
+
+## Acknowledgements
+
+This workshop was made for you by:
+
 - Evelien Adriaenssens
 - Andrea Telatin
 - Ryan Cook
 - Claire Elek
 - Hannah Pye 
 
-# Getting started
+---
 
-### Installing package managers mamba and conda 
+## Footnotes
 
+### Package and environment managers
 
-??
+> :warning: At **EBAME8** we will use a Virtual Machine which comes with conda/mamba preinstalled. You can skipt this paragraph. 
 
-
-
-### geNomad
-We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
-
-GeNomad utilises an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the [publication](https://www.nature.com/articles/s41587-023-01953-y).
-
-GeNomad can be installed as following:
-````{bash}
-mamba create -n genomad -c conda-forge -c bioconda genomad
-```` 
-As with any conda/mamba environment, you will need to activate the environment to use the programmes within: 
-````{bash}
-conda activate genomad
-````  
-You can now check whether the programme was installed well and is functioning by invoking the help message.
-
-````{bash}
-genomad --help
-```` 
-Fist, we need to download the database to a directory (we will need to use the absolute path to the database in the next step!)
-
-````{bash}
-genomad download-database .
-```` 
-Use the `end-to-end` command to run the full geNomad pipeline (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
-````{bash}
-genomad end-to-end --cleanup --threads 8 <INPUT_SEQUENCES.fa> <OUTPUT_DIRECTORY> <PATH/TO/GENOMAD/DATABASE>
-````
-When we're finished using this programme, we can deactivate the conda environment:
-````{bash}
-conda deactivate
-````
-When deactivating an environment you do not need to specify the name, this is only true when activating an environment.
-
-### CheckV
-Now that we have some predicted viruses, let's look at their completeness! [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.
-
-We can once again install using mamba/conda as below:
-  
-````{bash}
-mamba create -n checkv -c conda-forge -c bioconda checkv
-```` 
-Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
-````{bash}
-checkv end_to_end <GENOMAD_PREDICTED_PHAGES.fa> <OUTPUT_DIRECTORY> -d </PATH/TO/CHECKV/DB> -t 8
-````
-
-### De-replication to vOTUs
-It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
-
-This might look daunting, but let's work through it one command at a time:
-
-First, create a blast+ database:
-````{bash}
-makeblastdb -in <my_seqs.fna> -dbtype nucl -out <my_db>
-````
-
-Next, use megablast from blast+ package to perform all-vs-all blastn of sequences:
-````{bash}
-blastn -query <my_seqs.fna> -db <my_db> -outfmt '6 std qlen slen' -max_target_seqs 10000 -out <my_blast.tsv> -num_threads 8
-````
-
-Next, calculate pairwise ANI by combining local alignments between sequence pairs:
-````{bash}
-python /shared/team/scripts/anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
-````
-
-Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
-````{bash}
-python /shared/team/scripts/aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
-````
-
-Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
-````{bash}
-awk '{print $1}' my_clusters.tsv >my_vOTUs.txt
-````
-
-We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed! This will take a list of sequence IDs and extract the matching seqs from a fasta file:
-```{bash}
-seqfu list my_vOTUs.txt genomad_viruses.fna >my_vOTUs.fa
-````
-
-
-### Minimap2 and Samtools
-The easiest way to define presence/absence of vOTUs within a sample and then estimate their abundance, is by mapping the reads back to the assembly. There are loads of mappers/aligners available ([BWA](https://github.com/lh3/bwa), [bowtie2](https://github.com/BenLangmead/bowtie2), and [bbmap](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/) to name a few), but we're going to use [Minimap2](https://github.com/lh3/minimap2). Whatever mapper you use, it's very likely that you'll use [samtools](https://github.com/samtools/samtools) to process the output. 
-
-Here you can create an environment with both minimap2 and samtools installed:
-
-````{bash}
-mamba create -n mapping -c conda-forge -c bioconda minimap2 samtools
-````
-
-Remember to activate the environment and invoke the help menus as we have done previously. This is a great way to test that you're in the correct environment and your programmes have installed successfully.
-
-A typical minimap2 command looks like this:
-
-````{bash}
-minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
-````
-
-There's a lot going on in this command (because it's actually three commands separated by pipes (`|`) :open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
-
-The alignments will be saved in BAM files. You should look up what BAM files are and what the difference is between BAM and SAM...
-
-### MetaPop
-Now that we have our BAM files, let's do something with them! We can look at the alignments to work out which vOTUs are present in which samples, and estimate their relative abundance. Luckily for us, there's an automated tool for this: [MetaPop](https://github.com/metaGmetapop/metapop/).
-
-MetaPop can be installed as below:
-
-````{bash}
-conda create --name metapop python=3.7
-conda activate metapop
-conda config --set channel_priority false
-mamba install -y bcftools samtools prodigal numpy pysam r-ggrepel r-base r-data.table r-ggplot2 r-rcolorbrewer r-doparallel r-cowplot r-bit64 r-gggenes r-stringr r-vegan r-compositions r-pheatmap -c bioconda -c conda-forge -c r
-pip install metapop
-```` 
-
-If you invoke the metapop help, or look at the documentation on their [GitHub](https://github.com/metaGmetapop/metapop), you will see that there are a lot of optional parameters. It's always a good idea to look at these to see what you might want to change.
-
-Typical usage looks like this:
-
-````{bash}
-metapop --input_samples </PATH/TO/DIRECTORY/WITH/BAMS> --reference </PATH/TO/VOTUS.FA> --output <OUTPUT_DIRECTORY> --threads 8
-````
-
-## Emergency, I can't Install Anything!!!
-Sometimes installing the same programme isn't always simple, and unpinned dependencies can break an installation in a matter of days. Just in case, we have some pre-prepared environments that you can activate as such:
-
-````{bash}
-conda activate /shared/team/conda/telatin.workshopea/phanta_envs
-````
+We will use `conda` (or `mamba`) to install and manage software packages. Conda is a package manager that can install, build, and manage software written in any language. It can also manage libraries and tools that are required by the software. Conda is considered a package manager, system, and environment manager, dependency manager, and Python distribution. [see a [tutorial on installing and using miniconda](https://telatin.github.io/microbiome-bioinformatics/Install-Miniconda/)].
