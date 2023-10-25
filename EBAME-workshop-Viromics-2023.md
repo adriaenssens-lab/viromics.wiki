@@ -1,6 +1,6 @@
 # Viromics workshop 
 
-In this workshop  you will try to run:
+In this workshop you will try to run:
 
 1. **geNomad**, a virus mining tool (a program which aims at identifying viral contigs from a metagenome assembly)
 2. Assess the quality of the predicted viruses with **checkv**
@@ -111,14 +111,14 @@ First, you should download the database, but we already have it in our VMs at `$
 
 
 <details>
-  <summary>:info: [SKIP] How to download "at home"</summary>
+  <summary>:information_source: [SKIP] How to download "at home"</summary>
   
   If you install geNomad on your own computer, you can download the database with the following command:
 
   ```bash
   genomad download-database .
   ```
- 
+
   The `.` means "download the database in the current directory": you can change it to a different path if you want.
 </details>
 
@@ -407,6 +407,10 @@ This workshop was made for you by:
 ---
 
 ## Footnotes
+
+### EBAME7 Virome workshop
+
+Last year we used completely different tools (see [Ebame7 virome](https://telatin.github.io/microbiome-bioinformatics/virome-ebame/)). This is a proof that the field is moving fast!
 
 ### Package and environment managers
 
