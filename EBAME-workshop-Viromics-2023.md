@@ -1,12 +1,14 @@
 # Viromics workshop 
 
-Welcome to the EBAME8 viromics workshop. The workshop is using a simplified workflow for viromics, starting from pre-made assemblies provided by the [QIB Viromics team](#Acknowledgements). QC of reads and 
+Welcome to the EBAME8 viromics workshop. The workshop is using a simplified workflow for viromics, starting from pre-made assemblies provided by the [QIB Viromics team](#Acknowledgements). QC of reads and assembly is not covered. We will use the EBAME VMs that will not continue to exist after the workshop is over. 
 
 In this workshop you will try to run:
 
 1. **geNomad**, a virus mining tool (a program which aims at identifying viral contigs from a metagenome assembly)
 2. Assess the quality of the predicted viruses with **checkv**
 3. Dereplicate the viral contigs (vOTUs). This step is particularly important when you want to combine the output of multiple miners, which will likely independently identify a set oc contigs as viral
+  
+There are many other great virus mining tools which are constantly developed and updated, some focused on only specific sections of the virosphere. You will have to do your own research on which tools are the best fit for your purpose. 
 
 ### Setup your VM
 
@@ -395,6 +397,28 @@ The alignments will be saved in BAM files. You should look up what BAM files are
   minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_02_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
   ```
 </details>
+  
+## Exploring your data with Anvi'o
+You can do the Anvi'o data processing yourself on your own computer using the anvio install that you have used earlier in the week. We will provide the necessary files for you to download from Dropbox so you don't have to worry about downloading your files from the VM.
+
+:warning: The filenames in the dropbox download might be slightly different, but the content will be the same
+
+### Running the Anvi'o metagenomics workflow on the virome
+
+In the first step you will make the contigs database from the vOTU file. 
+```bash
+anvi-gen-contigs-database -f votus.fna -o anvio/CONTIGS.db -T 4
+anvi-run-hmms -c anvio/CONTIGS.d -T 4
+anvi-run-ncbi-cogs -c anvio/CONTIGS.db -T 4
+```
+Check the anvio warnings. What do you see for the `anvi-run-hmms` output?
+
+<details>
+  <summary>:green_book: Answer</summary>
+  
+There are not that many hmms that return genes. But don't worry, that means that our virus predictions are of good quality, because we don't want the bacterial, archaeal and eukaryotic gene markers.   
+</details>
+
 
 ## Acknowledgements
 
