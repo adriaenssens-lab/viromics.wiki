@@ -15,7 +15,7 @@ There are many other great virus mining tools which are constantly developed and
 Using Ubuntu 22 image, we can install some utilities with the following command:
 
 ```bash
-curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/d68a970dc182a87c27577c48e1dceaed2e373453/setup_vm.sh | bash
+curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/954ad5cc8a61344c08e17802621d988c5e25c76e/setup_vm.sh | bash
 
 conda init bash
 
