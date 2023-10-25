@@ -405,12 +405,14 @@ You can do the Anvi'o data processing yourself on your own computer using the an
 
 ### Running the Anvi'o metagenomics workflow on the virome
 
-In the first step you will make the contigs database from the vOTU file. 
+In the first step you will make the contigs database from the vOTU file and annotate it with information from the default hmms, the COGs database and identify tRNAs.  
+
 ```bash
 # CHANGE FILENAMES, PATHS AND THREADS AS APPROPRIATE FOR YOUR OWN COMPUTER
 anvi-gen-contigs-database -f votus.fna -o anvio/CONTIGS.db -T 4
 anvi-run-hmms -c anvio/CONTIGS.d -T 4
 anvi-run-ncbi-cogs -c anvio/CONTIGS.db -T 4
+anvi-scan-trnas -c anvio/CONTIGS.db
 ```
 Check the anvio warnings. What do you see for the `anvi-run-hmms` output?
 
