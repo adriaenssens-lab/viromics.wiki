@@ -1,5 +1,7 @@
 # Viromics workshop 
 
+Welcome to the EBAME8 viromics workshop. The workshop is using a simplified workflow for viromics, starting from pre-made assemblies provided by the [QIB Viromics team](#Acknowledgements). QC of reads and 
+
 In this workshop you will try to run:
 
 1. **geNomad**, a virus mining tool (a program which aims at identifying viral contigs from a metagenome assembly)
