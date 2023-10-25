@@ -1,6 +1,5 @@
 # Viromics workshop 
 
-
 In this workshop  you will try to run:
 
 1. **geNomad**, a virus mining tool (a program which aims at identifying viral contigs from a metagenome assembly)
@@ -11,7 +10,7 @@ In this workshop  you will try to run:
 
 Using Ubuntu 22 image, we can install some utilities with the following command:
 
-```bash   
+```bash
 curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/d68a970dc182a87c27577c48e1dceaed2e373453/setup_vm.sh | bash
 
 conda init bash
@@ -112,7 +111,7 @@ First, you should download the database, but we already have it in our VMs at `$
 
 
 <details>
-  <summary>:information_source: [SKIP] How to download "at home"</summary>
+  <summary>:info: [SKIP] How to download "at home"</summary>
   
   If you install geNomad on your own computer, you can download the database with the following command:
 
@@ -121,7 +120,6 @@ First, you should download the database, but we already have it in our VMs at `$
   ```
  
   The `.` means "download the database in the current directory": you can change it to a different path if you want.
-
 </details>
 
 
@@ -183,20 +181,61 @@ conda deactivate
 
 Note that when deactivating an environment you do not need to specify the name, this is only true when activating an environment.
 
+### Renaming a FASTA file
+
+The sequence names given by geNomad are not the favourite for some tools like Anvi'o.
+
+Let's have a look at the sequence names first. We can use `seqfu cat` to print the fasta file as a list of identifiers.
+
+```bash
+seqfu cat --list  ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna > ~/genomad-out/raw_list.txt
+
+tail ~/genomad-out/raw_list.txt
+```
+
+Now we can use SeqFu to rename the sequences: we will ask to add a prefix (`-p`) and remove the original name (`-z`):
+
+```bash
+seqfu cat -p votu. -z \
+  ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna \
+  > ~/genomad-out/genomad_votus.fna
+```
+
+We will now consider `~/genomad-out/genomad_votus.fna` to be our final output of geNomad.
+
+:bulb: Optionally we can make a "mapping" file to associate the old name with the new name...
+
+<details>
+  <summary>:green_book: How to do the mapping file</summary>
+  
+  ```bash
+  seqfu cat --list ~/genomad-out/genomad_votus.fna > ~/genomad-out/final_list.txt
+
+  paste ~/genomad-out/raw_list.txt ~/genomad-out/final_list.txt > map.tsv
+
+  head map.tsv
+  ```
+  
+</details>
+
 ### CheckV
 
-Now that we have some predicted viruses, let's look at their completeness! 
-[CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess 
-the quality and completeness of viral genomes assembled from viromes/metagenomes.
+Now that we have some predicted viruses, let's look at their completeness!
+[CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.
+
+CheckV is also a pipeline we will run end-to-end to:
+
+* Remove host contamination on proviruses (uses HMMs),
+* Estimate genome completeness
+* Predict full genomes (Direct terminal repeats, Proviruses, Inverted terminal repeats)
 
 We can once again install using mamba/conda as below:
   
-
 ```bash
 mamba create -n checkv -c conda-forge -c bioconda checkv
 ```
 
-Now remember to activate the environment and invoke the help message (similar to geNomad above...). 
+Now remember to activate the environment and invoke the help message (similar to geNomad above...).
 
 :pencil2: Try to create to run checkv on the predicted viruses from geNomad.
 
@@ -204,26 +243,52 @@ Now remember to activate the environment and invoke the help message (similar to
   <summary>:green_book: Answer</summary>
   
   ```bash
-  checkv end_to_end ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna ~/checkv-out -d $VIROME/db/checkv-db-v1.5/ -t 8
+  checkv end_to_end ~/genomad-out/genomad_votus.fna ~/checkv-out -d $VIROME/db/checkv-db-v1.5/ -t 8
   ```
 
   The parameters are `<ASSEMBLY>`, `<OUTPUT_DIR>`, `-d <DB_DIR>`, `-t` for the number of threads.
 
 </details>
 
+Now you can check the [output files](https://bitbucket.org/berkeleylab/checkv/src/master/README.md#markdown-header-output-files).
+With `ls` and `find` you can list them, and if you find a table you can inspect it interactively with `vd` (visidata, press `q` to quit).
 
+In the summary columns, AAI stands for "average amino acid identity", 
+
+<details>
+  <summary>:green_book: Example</summary>
+  
+  To list the files
+
+  ```bash
+  ls -lh ~/checkv-out/
+  ```
+
+  To inspect the summary table:
+
+  ```bash
+  vd checkv-out/quality_summary.tsv 
+  ```
+
+  Similarily, you can check the other TSV files
+
+
+</details>
 
 ### [SKIP] De-replication to vOTUs
 
-> :warning: Do not do this section at EBAME8
+> :warning: Do not do this section at EBAME8. This step is useful if you process independent assemblies (we have a co-assembly here), or if you run multiple miners (for example geNomad and VirSorter2...)
 
-It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
+It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). 
+
+:bulb: In EBAME8 you have the scripts in your path.
 
 This might look daunting, but let's work through it one command at a time:
 
 First, create a blast+ database:
 
 ```bash
+# DO NOT COPY THIS COMMAND
 makeblastdb -in <my_seqs.fna> -dbtype nucl -out <my_db>
 ```
 
@@ -231,37 +296,40 @@ makeblastdb -in <my_seqs.fna> -dbtype nucl -out <my_db>
 Next, use megablast from blast+ package to perform all-vs-all blastn of sequences:
 
 ```bash
-blastn -query <my_seqs.fna> -db <my_db> -outfmt '6 std qlen slen' -max_target_seqs 10000 -out <my_blast.tsv> -num_threads 8
+# DO NOT COPY THIS COMMAND
+blastn -query <my_seqs.fna> -db <my_db> \
+  -outfmt '6 std qlen slen' -max_target_seqs 10000 \
+  -out <my_blast.tsv> -num_threads 8
 ```
-
 
 Next, calculate pairwise ANI by combining local alignments between sequence pairs:
 
 ```bash
-python /shared/team/scripts/anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
+# DO NOT COPY THIS COMMAND
+anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
 ```
-
 
 Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
 
 ```bash
-python /shared/team/scripts/aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> --out <my_clusters.tsv> --min_ani 95 --min_tcov 85 --min_qcov 0
+# DO NOT COPY THIS COMMAND
+aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> \
+  --out <my_clusters.tsv> \
+  --min_ani 95 --min_tcov 85 --min_qcov 0
 ```
-
 
 Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
 
 ```bash
-awk '{print $1}' my_clusters.tsv >my_vOTUs.txt
+awk '{print $1}' my_clusters.tsv > my_vOTUs.txt
 ```
 
 
 We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed! This will take a list of sequence IDs and extract the matching seqs from a fasta file:
+
 ```{bash}
-seqfu list my_vOTUs.txt genomad_viruses.fna >my_vOTUs.fa
+seqfu list my_vOTUs.txt genomad_viruses.fna > my_vOTUs.fa
 ```
-
-
 
 ### Minimap2 and Samtools
 
@@ -284,14 +352,13 @@ mamba create -n mapping \
   minimap2 samtools
 ```
 
-
 Remember to activate the environment and invoke the help menus as we have done previously. This is a great way to test that you're in the correct environment and your programmes have installed successfully.
 
 A typical minimap2 command looks like this:
 
-
 ```bash
-minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz>  > output.sam 
+# DO NOT COPY THIS COMMAND
+minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <reads-R1.fq.gz> <reads-R2.fq.gz>  > output.sam 
 ```
 
 To produce the sorted bam file, we can pipe the output directly to samtools:
