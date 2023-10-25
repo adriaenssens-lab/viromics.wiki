@@ -407,6 +407,7 @@ You can do the Anvi'o data processing yourself on your own computer using the an
 
 In the first step you will make the contigs database from the vOTU file. 
 ```bash
+# CHANGE FILENAMES, PATHS AND THREADS AS APPROPRIATE FOR YOUR OWN COMPUTER
 anvi-gen-contigs-database -f votus.fna -o anvio/CONTIGS.db -T 4
 anvi-run-hmms -c anvio/CONTIGS.d -T 4
 anvi-run-ncbi-cogs -c anvio/CONTIGS.db -T 4
@@ -419,6 +420,22 @@ Check the anvio warnings. What do you see for the `anvi-run-hmms` output?
 There are not that many hmms that return genes. But don't worry, that means that our virus predictions are of good quality, because we don't want the bacterial, archaeal and eukaryotic gene markers.   
 </details>
 
+In the second step, you will create the anvio profiles from the read mapping files. We have provided subsampled files to limit download and computational time. 
+
+```bash
+# CHANGE FILENAMES, PATHS AND THREADS AS APPROPRIATE FOR YOUR OWN COMPUTER
+anvi-profile -i sub_sample_01.bam -c anvio/CONTIGS.db -T 4
+anvi-profile -i sub_sample_02.bam -c anvio/CONTIGS.db -T 4
+anvi-profile -i sub_sample_03.bam -c anvio/CONTIGS.db -T 4
+```
+Merge profiles to generate the profile database.
+```bash
+anvi-merge */PROFILE.db -o SAMPLES-MERGED -c CONTIGS.db   
+````
+Now you can look at your samples with `anvi-interactive`. 
+
+### Skipping processing and just looking at the files in Anvi'o
+Use the `CONTIGS.db`, `PROFILE.db` and `AUXILIARY-DATA.db` as provided in the download folder. 
 
 ## Acknowledgements
 
