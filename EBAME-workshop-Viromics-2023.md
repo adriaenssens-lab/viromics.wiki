@@ -43,7 +43,7 @@ All the files required for this workshop are in the `/ifb/data/public/teachdata/
 The `$VIROME` variable is already set to this directory, so you can use it to quickly access the data. 
 
 We have three Illumina shotgun sequencing experiments from VLP enriched samples coming from human guts.
-We performed a co-assembly.
+We performed a co-assembly (from [this study](https://www.mdpi.com/1999-4915/13/10/2093)).
 
 You have three paired-end Illumina FASTQ files in this directory:
 * `$VIROME/reads/`
