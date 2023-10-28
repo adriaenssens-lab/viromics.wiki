@@ -15,10 +15,13 @@ There are many other great virus mining tools which are constantly developed and
 Using Ubuntu 22 image, we can install some utilities with the following command:
 
 ```bash
+# Execute a script to install some dependencies and configure variables and screen
 curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/setup_vm.sh | bash
 
+# Make conda ready to work
 conda init bash
 
+# Apply modified settings
 source ~/.bashrc
 ```
 
@@ -35,20 +38,31 @@ source ~/.bashrc
 
 
 :warning: if the connection to a remote machine drops, the running programs will be terminated. 
-See a small tutorial on [GNU screen](https://github.com/telatin/learn_bash/wiki/Using-%22screen%22) on how to manage this problem.
+See a small tutorial on [GNU screen :link:](https://github.com/telatin/learn_bash/wiki/Using-%22screen%22) on how to manage this problem.
 
 ### Our dataset
 
-All the files required for this workshop are in the `/ifb/data/public/teachdata/ebame-2023/virome/` directory. 
+All the files required for this workshop are in the `/ifb/data/public/teachdata/ebame-2023/virome/` directory (or a different path if you used a secondary site to host your VM).
 The `$VIROME` variable is already set to this directory, so you can use it to quickly access the data. 
 
+Try:
+```bash
+# View the content of the variable
+echo $VIROME
+
+# List what's inside it
+ls -l $VIROME
+```
+
 We have three Illumina shotgun sequencing experiments from VLP enriched samples coming from human guts.
-We performed a co-assembly (from [this study](https://www.mdpi.com/1999-4915/13/10/2093)).
+We performed a co-assembly (from [this study :link:](https://www.mdpi.com/1999-4915/13/10/2093)).
 
 You have three paired-end Illumina FASTQ files in this directory:
+
 * `$VIROME/reads/`
 
 And a single co-assembly of them:
+
 * `$VIROME/human_gut_assembly.fa`
 
 :pencil2: Some questions:
@@ -86,16 +100,17 @@ And a single co-assembly of them:
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. 
 The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
-GeNomad utilises an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the [publication](https://www.nature.com/articles/s41587-023-01953-y).
+GeNomad utilizes an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the [publication](https://www.nature.com/articles/s41587-023-01953-y).
 
 #### Installation
 
-GeNomad can be installed as following:
+GeNomad can be installed as follows:
 
 ```bash
+# Note the multiline command using trailing backslashes:
 mamba create -n genomad --yes \
- -c conda-forge -c bioconda \
- genomad
+  -c conda-forge -c bioconda \
+  genomad
 ```
 
 As with any conda/mamba environment, you will need to activate the environment to use the programmes within: 
@@ -192,15 +207,19 @@ The sequence names given by geNomad are not the favourite for some tools like An
 Let's have a look at the sequence names first. We can use `seqfu cat` to print the fasta file as a list of identifiers.
 
 ```bash
+# This will extract the list of sequence names from the fasta file
 seqfu cat --list  ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna > ~/genomad-out/raw_list.txt
 
+# Let's see the last sequence names: they contain a character not allowed in Anvi'o
 tail ~/genomad-out/raw_list.txt
 ```
 
 Now we can use SeqFu to rename the sequences: we will ask to add a prefix (`-p`) and remove the original name (`-z`):
 
 ```bash
-seqfu cat -p votu. -z \
+# Note the multiline command again
+# This will rename the sequences using "votu_" as prefix, and removing the original sequence name
+seqfu cat -p votu_ -z \
   ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna \
   > ~/genomad-out/genomad_votus.fna
 ```
@@ -213,8 +232,10 @@ We will now consider `~/genomad-out/genomad_votus.fna` to be our final output of
   <summary>:green_book: How to do the mapping file</summary>
   
   ```bash
+  # We can list the renamed file
   seqfu cat --list ~/genomad-out/genomad_votus.fna > ~/genomad-out/final_list.txt
 
+  # And create  a mapping file with two columns:
   paste ~/genomad-out/raw_list.txt ~/genomad-out/final_list.txt > map.tsv
 
   head map.tsv
