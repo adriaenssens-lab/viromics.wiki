@@ -9,7 +9,7 @@ CLIMB BIG DATA allows us to run the entire workshop from your browser, using
 Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
 more about the system, you can [check their documentation](https://docs.climb.ac.uk/).
 
-# Getting started (leaving this here, although we did it on Tuesday!)
+# Getting started...
   
 ## Setting up a Notebook Server
 💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
@@ -47,6 +47,9 @@ And the databases for programmes (e.g. genomad) can be found in here:
 ````{bash}
 /shared/team/db
 ````
+
+For ease, after we've chosen a sample each, create symbolic (or "soft") links for the two paired end files relating to your sample. First, make a directory for the soil project in your own folder and then produce the symbolic links. This can be done as such:
+`ln -s /shared/team/soil_reads/my_sample*.fastq.gz /shared/team/users/andrea.telatin/soil/reads/`
 
 ## Installing and Running Tools on the Notebook Server
 Most bioinformatic programmes aren't a single stand alone tool, they're built on top of other programmes and libraries. Because these additional programmes/libraries are essential for the programme to run, they're called "dependencies". The version of these dependencies can vary from programme to programme. 
