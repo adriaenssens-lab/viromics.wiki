@@ -1,5 +1,3 @@
-Hello 🍁
-
 This workshop was created by:
 - Evelien Adriaenssens
 - Andrea Telatin
