@@ -9,7 +9,7 @@ CLIMB BIG DATA allows us to run the entire workshop from your browser, using
 Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
 more about the system, you can [check their documentation](https://docs.climb.ac.uk/).
 
-# Getting started
+# Getting started (leaving this here, although we did it on Tuesday!)
   
 ## Setting up a Notebook Server
 💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
@@ -38,19 +38,9 @@ source ~/shared-team/.workshop
 ````
 
 ## Finding the Input Files
-The files we're using for this workshop are a real dataset of three human gut viromes. All of the files can be found here:
+The files we're using for this workshop are real datasets from the soil viromes sequenced on this project. All of the files can be found here:
 ````{bash}
-/shared/team/inputs
-````
-
-This includes a co-assembly:
-````{bash}
-/shared/team/inputs/assembly/human_gut_assembly.fa
-````
-
-And reads in fastq format:
-````{bash}
-/shared/team/inputs/reads/*.fq.gz
+/shared/team/soil_reads/*.fastq.gz
 ````
 
 And the databases for programmes (e.g. genomad) can be found in here:
