@@ -49,7 +49,9 @@ And the databases for programmes (e.g. genomad) can be found in here:
 ````
 
 For ease, after we've chosen a sample each, create symbolic (or "soft") links for the two paired end files relating to your sample. First, make a directory for the soil project in your own folder and then produce the symbolic links. This can be done as such:
-`ln -s /shared/team/soil_reads/my_sample*.fastq.gz /shared/team/users/andrea.telatin/soil/reads/`
+````{bash}
+ln -s /shared/team/soil_reads/my_sample*.fastq.gz /shared/team/users/andrea.telatin/soil/reads/
+````
 
 ## Installing and Running Tools on the Notebook Server
 Most bioinformatic programmes aren't a single stand alone tool, they're built on top of other programmes and libraries. Because these additional programmes/libraries are essential for the programme to run, they're called "dependencies". The version of these dependencies can vary from programme to programme. 
