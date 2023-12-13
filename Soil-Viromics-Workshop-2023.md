@@ -58,6 +58,32 @@ Most bioinformatic programmes aren't a single stand alone tool, they're built on
 
 For example, programme x may need samtools v1.2.0 to be able to run, but programme y may need samtools v0.9.3 and programme y may be unable to run with samtools v1.2.0. For this reason, many bioinformatic tools are installed using a package manager. The most widely used are conda and mamba. These are helpful managers which install the specific versions you need and save them into their own space (an "environment"). We can then "activate" this environment, so our system knows where to grab the correct versions of the dependencies. This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
 
+### SeqFu and FastP
+These have already been installed in yesterday's environment `bactdemo`. We can re-activate the environment as we did yesterday:
+````{bash}
+conda activate bactdemo
+````  
+
+Let's run SeqFu stats as before (note that you may need to modify the paths as appropriate for your own data organisation and file names...):
+````{bash}
+seqfu stats --multiqc data/stats_mqc.txt data/*R1*gz
+```` 
+
+And similarly, we can run FastP as before...:
+````{bash}
+mkdir -p trimmed
+
+# This is a single command split across multiple lines! Copy/paste the full command!
+fastp --detect_adapter_for_pe --json trimmed/Sample1.json -w 4 -q 20 \
+  -i data/Sample1_R1.fastq.gz -I  data/Sample1_R2.fastq.gz \
+  -o  trimmed/Sample1_R1.fastq.gz -O trimmed/Sample1_R2.fastq.gz 
+
+# This is another single command split across multiple lines!
+fastp --detect_adapter_for_pe --json trimmed/Sample2.json -w 4 -q 20 \
+  -i data/Sample2_R1.fastq.gz -I  data/Sample2_R2.fastq.gz \
+  -o  trimmed/Sample2_R1.fastq.gz -O trimmed/Sample2_R2.fastq.gz 
+````
+
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
