@@ -74,14 +74,9 @@ And similarly, we can run FastP as before...:
 mkdir -p trimmed
 
 # This is a single command split across multiple lines! Copy/paste the full command!
-fastp --detect_adapter_for_pe --json trimmed/Sample1.json -w 4 -q 20 \
-  -i data/Sample1_R1.fastq.gz -I  data/Sample1_R2.fastq.gz \
-  -o  trimmed/Sample1_R1.fastq.gz -O trimmed/Sample1_R2.fastq.gz 
-
-# This is another single command split across multiple lines!
-fastp --detect_adapter_for_pe --json trimmed/Sample2.json -w 4 -q 20 \
-  -i data/Sample2_R1.fastq.gz -I  data/Sample2_R2.fastq.gz \
-  -o  trimmed/Sample2_R1.fastq.gz -O trimmed/Sample2_R2.fastq.gz 
+fastp --detect_adapter_for_pe --json trimmed/MY_READS.json -w 4 -q 20 \
+  -i data/MY_READS_R1.fastq.gz -I  data/MY_READS_R2.fastq.gz \
+  -o  trimmed/MY_TRIMMED_READS_R1.fastq.gz -O trimmed/MY_TRIMMED_READS_R2.fastq.gz 
 ````
 
 And kraken2? Results won't likely tell us much, but let's have a look as we already have it installed...
@@ -93,7 +88,7 @@ mkdir -p kraken
 export KRAKEN2_DEFAULT_DB=/shared/public/db/kraken2/k2_standard_08gb/
 
 # Run Kraken2 for your sample
-kraken2 --threads 4 --paired --report kraken/MY_SAMPLE.tsv trimmed/MY_READS_R{1,2}.fastq.gz > /dev/null
+kraken2 --threads 4 --paired --report kraken/MY_SAMPLE.tsv trimmed/MY_TRIMMED_READS_R{1,2}.fastq.gz > /dev/null
 ````
 
 Can't remember the specifics of the above? Well, you can read [yesterday's tutorial](https://telatin.github.io/microbiome-bioinformatics/climb-gambia/) if you want a refresher!
