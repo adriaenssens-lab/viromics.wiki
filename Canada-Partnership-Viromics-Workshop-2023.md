@@ -84,6 +84,21 @@ fastp --detect_adapter_for_pe --json trimmed/Sample2.json -w 4 -q 20 \
   -o  trimmed/Sample2_R1.fastq.gz -O trimmed/Sample2_R2.fastq.gz 
 ````
 
+And kraken2? Results won't likely tell us much, but let's have a look as we already have it installed...
+````{bash}
+# Create a directory to store Kraken2 reports
+mkdir -p kraken
+
+# Set the default Kraken2 database path
+export KRAKEN2_DEFAULT_DB=/shared/public/db/kraken2/k2_standard_08gb/
+
+# Run Kraken2 for Sample1
+kraken2 --threads 4 --paired --report kraken/Sample1.tsv trimmed/Sample1_R{1,2}.fastq.gz > /dev/null
+
+# Run Kraken2 for Sample2
+kraken2 --threads 4 --paired --report kraken/Sample2.tsv trimmed/Sample2_R{1,2}.fastq.gz > /dev/null
+````
+
 Can't remember the specifics of the above? Well, you can read [yesterday's tutorial](https://telatin.github.io/microbiome-bioinformatics/climb-gambia/) if you want a refresher!
 
 ### MEGAHIT
