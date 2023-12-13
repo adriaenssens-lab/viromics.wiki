@@ -92,11 +92,8 @@ mkdir -p kraken
 # Set the default Kraken2 database path
 export KRAKEN2_DEFAULT_DB=/shared/public/db/kraken2/k2_standard_08gb/
 
-# Run Kraken2 for Sample1
-kraken2 --threads 4 --paired --report kraken/Sample1.tsv trimmed/Sample1_R{1,2}.fastq.gz > /dev/null
-
-# Run Kraken2 for Sample2
-kraken2 --threads 4 --paired --report kraken/Sample2.tsv trimmed/Sample2_R{1,2}.fastq.gz > /dev/null
+# Run Kraken2 for your sample
+kraken2 --threads 4 --paired --report kraken/MY_SAMPLE.tsv trimmed/MY_READS_R{1,2}.fastq.gz > /dev/null
 ````
 
 Can't remember the specifics of the above? Well, you can read [yesterday's tutorial](https://telatin.github.io/microbiome-bioinformatics/climb-gambia/) if you want a refresher!
