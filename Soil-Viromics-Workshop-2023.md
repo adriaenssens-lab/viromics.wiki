@@ -84,6 +84,22 @@ fastp --detect_adapter_for_pe --json trimmed/Sample2.json -w 4 -q 20 \
   -o  trimmed/Sample2_R1.fastq.gz -O trimmed/Sample2_R2.fastq.gz 
 ````
 
+Can't remember the specifics of the above? Well, you can read [yesterday's tutorial](https://telatin.github.io/microbiome-bioinformatics/climb-gambia/) if you want a refresher!
+
+### MEGAHIT
+Okay, so we have some quality controlled reads. Now, let's make an assembly! For this, we will be using [MEGAHIT]():
+````{bash}
+mamba create -n megahit -c bioconda megahit
+````
+As with any conda/mamba environment, you will need to activate the environment to use the programmes within: 
+````{bash}
+conda activate megahit
+```` 
+Using our trimmed reads, let's make an assembly (remember to modify the below to reflect your own paths and file names):
+````{bash}
+megahit --k-min 21 --k-max 149 --k-step 24 --min-contig-len 1500 --out-prefix MY_SAMPLE -1 TRIMMED_READS_R1.fq.gz -2 TRIMMED_READS_R2.fq.gz -o /full/path/to/my/assembly
+```` 
+
 ### geNomad
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
