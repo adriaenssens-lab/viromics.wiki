@@ -125,7 +125,7 @@ GeNomad can be installed as follows:
 # Note the multiline command using trailing backslashes:
 mamba create -n genomad --yes \
   -c conda-forge -c bioconda \
-  genomad
+  genomad seqfu
 ```
 
 As with any conda/mamba environment, you will need to activate the environment to use the programmes within: 
