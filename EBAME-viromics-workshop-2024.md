@@ -63,14 +63,12 @@ You have three paired-end Illumina FASTQ files in this directory:
 
 And a single co-assembly of them:
 
-* `$VIROME/human_gut_assembly.fa`
+* `$VIROME/co-assembly/human_gut_assembly.fa`
 
 :pencil2: Some questions:
 
 * How many sequences are there in the assembly? What is its N50?
 * How many reads do we have in our samples?
-
-
 
 <details>
   <summary>:green_book: Answers</summary>
@@ -78,12 +76,12 @@ And a single co-assembly of them:
   ### How many sequences in a FASTA file
   With bash, you can count the ">" like:
   ```bash
-  grep -c ">" $VIROME/human_gut_assembly.fa
+  grep -c ">" $VIROME/co-assembly/human_gut_assembly.fa
   ```
 
   Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) (to get the N50 too):
   ```bash
-  seqfu -bnt $VIROME/human_gut_assembly.fa
+  seqfu -bnt $VIROME/co-assembly/human_gut_assembly.fa
   ```
 
   ### How many reads in FASTQ files?
@@ -116,6 +114,8 @@ We will be using geNomad to identify bacteriophages and plasmids in genome/micro
 The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
 GeNomad utilizes an alignment-free and gene-based classifier hybrid approach to identify mobile genetic elements in a dataset and more information on how the tool works can be found in the [publication](https://www.nature.com/articles/s41587-023-01953-y).
+
+This section will also use ~~the best tool on the planet~~ [SeqFu](https://telatin.github.io/seqfu2/) for the sequences manipulation.
 
 #### Installation
 
@@ -206,7 +206,6 @@ and you need to specify the output directory of course.
 
 </details>
 
-
 When we're finished using this programme, we can deactivate the conda environment:
 
 ```bash
@@ -216,6 +215,12 @@ conda deactivate
 Note that when deactivating an environment you do not need to specify the name, this is only true when activating an environment.
 
 ### Renaming a FASTA file
+
+This section will require to use SeqFu, so let's activate the environment where we installed our favorite tool:
+
+```bash
+conda activate genomad
+```
 
 The sequence names given by geNomad are not the favourite for some tools like Anvi'o.
 
@@ -257,6 +262,12 @@ We will now consider `~/genomad-out/genomad_votus.fna` to be our final output of
   ```
   
 </details>
+
+When we're finished using this programme, we can deactivate the conda environment:
+
+```bash
+conda deactivate
+```
 
 ### CheckV
 
