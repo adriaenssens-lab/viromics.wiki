@@ -93,7 +93,22 @@ And a single co-assembly of them:
   ```
 </details>
 
+<details>
+  <summary>How to download the files locally?</summary>
+  
+  To download the files to your computer you need to download the raw sequences from [NCBI](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB47625) and the assembly file 'illumina_sample_pool_megahit.fa.gz' from the [Zenodo archive](https://doi.org/10.5281/zenodo.10650983). You can either go manually download these files or you can run the following script:
 
+  ```bash
+  wget https://zenodo.org/api/records/10650983/files/illumina_sample_pool_megahit.fa.gz/content -O illumina_sample_pool_megahit.fa.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/005/ERR6797445/ERR6797445_1.fastq.gz -o ERR6797445_1.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/005/ERR6797445/ERR6797445_2.fastq.gz -o ERR6797445_2.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/004/ERR6797444/ERR6797444_1.fastq.gz -o ERR6797444_1.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/004/ERR6797444/ERR6797444_2.fastq.gz -o ERR6797444_2.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/003/ERR6797443/ERR6797443_1.fastq.gz -o ERR6797443_1.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/003/ERR6797443/ERR6797443_2.fastq.gz -o ERR6797443_2.fastq.gz
+  ```
+
+</details>
 
 ### geNomad
 
