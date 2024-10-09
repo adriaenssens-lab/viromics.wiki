@@ -8,7 +8,7 @@ In this workshop you will try to run:
 2. Assess the quality of the predicted viruses with **checkv**
 3. Dereplicate the viral contigs (vOTUs). This step is particularly important when you want to combine the output of multiple miners, which will likely independently identify a set oc contigs as viral
   
-There are many other great virus mining tools which are constantly developed and updated, some focused on only specific sections of the virosphere. You will have to do your own research on which tools are the best fit for your purpose. 
+There are many other great virus mining tools which are constantly developed and updated, some focused on only specific sections of the virosphere. You will have to do your own research or look into [tool benchmarks]() on which tools are the best fit for your purpose. 
 
 ### Setup your VM
 
