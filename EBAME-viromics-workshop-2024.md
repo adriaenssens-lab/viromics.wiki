@@ -45,6 +45,23 @@ See a small tutorial on [GNU screen :link:](https://github.com/telatin/learn_bas
 All the files required for this workshop are in the `/ifb/data/public/teachdata/ebame-2024/virome/` directory (or a different path if you used a secondary site to host your VM).
 The `$VIROME` variable is already set to this directory, so you can use it to quickly access the data. 
 
+<details>
+  <summary>:information_source: [SKIP] I am not using the EBAME VM: How do I download the files locally?</summary>
+  
+  To download the files to your computer you need to download the raw sequences from [NCBI](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB47625) and the assembly file 'illumina_sample_pool_megahit.fa.gz' from the [Zenodo archive](https://doi.org/10.5281/zenodo.10650983). You can either go manually download these files or you can run the following script:
+
+  ```bash
+  wget https://zenodo.org/api/records/10650983/files/illumina_sample_pool_megahit.fa.gz/content -O illumina_sample_pool_megahit.fa.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/005/ERR6797445/ERR6797445_1.fastq.gz -o ERR6797445_1.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/005/ERR6797445/ERR6797445_2.fastq.gz -o ERR6797445_2.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/004/ERR6797444/ERR6797444_1.fastq.gz -o ERR6797444_1.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/004/ERR6797444/ERR6797444_2.fastq.gz -o ERR6797444_2.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/003/ERR6797443/ERR6797443_1.fastq.gz -o ERR6797443_1.fastq.gz
+  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/003/ERR6797443/ERR6797443_2.fastq.gz -o ERR6797443_2.fastq.gz
+  ```
+
+</details>
+
 Try:
 ```bash
 # View the content of the variable
@@ -91,23 +108,6 @@ And a single co-assembly of them:
   ```
 </details>
 
-<details>
-  <summary>How to download the files locally?</summary>
-  
-  To download the files to your computer you need to download the raw sequences from [NCBI](https://www.ncbi.nlm.nih.gov/bioproject/PRJEB47625) and the assembly file 'illumina_sample_pool_megahit.fa.gz' from the [Zenodo archive](https://doi.org/10.5281/zenodo.10650983). You can either go manually download these files or you can run the following script:
-
-  ```bash
-  wget https://zenodo.org/api/records/10650983/files/illumina_sample_pool_megahit.fa.gz/content -O illumina_sample_pool_megahit.fa.gz
-  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/005/ERR6797445/ERR6797445_1.fastq.gz -o ERR6797445_1.fastq.gz
-  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/005/ERR6797445/ERR6797445_2.fastq.gz -o ERR6797445_2.fastq.gz
-  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/004/ERR6797444/ERR6797444_1.fastq.gz -o ERR6797444_1.fastq.gz
-  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/004/ERR6797444/ERR6797444_2.fastq.gz -o ERR6797444_2.fastq.gz
-  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/003/ERR6797443/ERR6797443_1.fastq.gz -o ERR6797443_1.fastq.gz
-  curl -L ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR679/003/ERR6797443/ERR6797443_2.fastq.gz -o ERR6797443_2.fastq.gz
-  ```
-
-</details>
-
 ### geNomad
 
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. 
@@ -142,10 +142,8 @@ genomad --help
 
 First, you should download the database, but we already have it in our VMs at `$VIROME/db/genomad_db/`.
 
-
-
 <details>
-  <summary>:information_source: [SKIP] How to download "at home"</summary>
+  <summary>:information_source: [SKIP] I am not using the EBAME VM: How to download the Genomad database?</summary>
   
   If you install geNomad on your own computer, you can download the database with the following command:
 
@@ -283,12 +281,25 @@ CheckV is also a pipeline we will run end-to-end to:
 We can once again install using mamba/conda as below:
   
 ```bash
-mamba create -n checkv -c conda-forge -c bioconda checkv
+mamba create -n checkv -c conda-forge -c bioconda checkv seqfu
 ```
+
+<details>
+  <summary>:information_source: [SKIP] I am not using the EBAME VM: How to download the checkV database ?</summary>
+  
+  If you are running this tutorial outside of EBAME VM, you will need to download the checkV database
+
+  ```bash
+  checkv download_database ./
+  ```
+
+  Don't forget to update your checkV script to point to your database localisation!
+
+</details>
 
 Now remember to activate the environment and invoke the help message (similar to geNomad above...).
 
-:pencil2: Try to create to run checkv on the predicted viruses from geNomad.
+:pencil2: Try to create to run checkV on the predicted viruses from geNomad.
 
 <details>
   <summary>:green_book: Answer</summary>
@@ -332,6 +343,14 @@ In the summary columns, AAI stands for "average amino acid identity",
 
 It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). 
 
+To download these scripts you can run the following: 
+
+```bash
+# DO NOT COPY THIS COMMAND
+wget https://bitbucket.org/berkeleylab/checkv/raw/51a5293f75da04c5d9a938c9af9e2b879fa47bd8/scripts/aniclust.py
+wget https://bitbucket.org/berkeleylab/checkv/raw/51a5293f75da04c5d9a938c9af9e2b879fa47bd8/scripts/anicalc.py
+```
+
 :bulb: In EBAME9 you have the scripts in your path.
 
 This might look daunting, but let's work through it one command at a time:
@@ -341,8 +360,8 @@ First, create a blast+ database:
 ```bash
 # DO NOT COPY THIS COMMAND
 makeblastdb -in <my_seqs.fna> -dbtype nucl -out <my_db>
+# example : makeblastdb -in genomad-out/genomad_votus.fna -dbtype nucl -out genomad_votus.db
 ```
-
 
 Next, use megablast from blast+ package to perform all-vs-all blastn of sequences:
 
@@ -351,6 +370,7 @@ Next, use megablast from blast+ package to perform all-vs-all blastn of sequence
 blastn -query <my_seqs.fna> -db <my_db> \
   -outfmt '6 std qlen slen' -max_target_seqs 10000 \
   -out <my_blast.tsv> -num_threads 8
+# example : blastn -query genomad-out/genomad_votus.fna -db genomad_votus.db -outfmt '6 std qlen slen' -max_target_seqs 10000 -out genomad_blast.tsv -num_threads 8
 ```
 
 Next, calculate pairwise ANI by combining local alignments between sequence pairs:
@@ -358,6 +378,7 @@ Next, calculate pairwise ANI by combining local alignments between sequence pair
 ```bash
 # DO NOT COPY THIS COMMAND
 anicalc.py -i <my_blast.tsv> -o <my_ani.tsv>
+# example python scripts/anicalc.py -i genomad_blast.tsv -o genomad_ani.tsv
 ```
 
 Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
@@ -367,19 +388,23 @@ Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters
 aniclust.py --fna <my_seqs.fna> --ani <my_ani.tsv> \
   --out <my_clusters.tsv> \
   --min_ani 95 --min_tcov 85 --min_qcov 0
+# example : python scripts/aniclust.py --fna genomad-out/genomad_votus.fna --ani genomad_ani.tsv --out vOTU_genomad_c95.tsv --min_ani 95 --min_tcov 85 --min_qcov 0
 ```
 
 Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
 
 ```bash
-awk '{print $1}' my_clusters.tsv > my_vOTUs.txt
+# DO NOT COPY THIS COMMAND
+awk '{print $1}' <my_clusters.tsv> > <my_vOTUs.txt>
+example : awk '{print $1}' vOTU_genomad_c95.tsv > vOTU_genomad_representatives.tsv
 ```
-
 
 We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed! This will take a list of sequence IDs and extract the matching seqs from a fasta file:
 
 ```{bash}
-seqfu list my_vOTUs.txt genomad_viruses.fna > my_vOTUs.fa
+# DO NOT COPY THIS COMMAND
+seqfu list my_vOTUs.txt <genomad_viruses.fna> > <my_vOTUs.fa>
+# seqfu list vOTU_genomad_representatives.tsv genomad-out/genomad_viruses.fna > vOTUs_representatives.fa
 ```
 
 ### Minimap2 and Samtools
@@ -439,9 +464,9 @@ The alignments will be saved in BAM files. You should look up what BAM files are
   ```bash
   mkdir -p ~/bams/
   VOTUS=~/checkv-out/viruses.fna
-  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_01_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_1.bam -
-  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_02_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
-  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/sample_02_R{1,2}.fq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_1.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/ERR6797444_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
   ```
 </details>
   
