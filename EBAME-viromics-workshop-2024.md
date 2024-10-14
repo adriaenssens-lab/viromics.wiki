@@ -93,12 +93,17 @@ And a single co-assembly of them:
   ### How many sequences in a FASTA file
   With bash, you can count the ">" like:
   ```bash
-  grep -c ">" $VIROME/human_gut_assembly.fa
+  grep -c ">" ${my_assembly.fa
   ```
 
-  Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) (to get the N50 too):
+  but since we have a gzip file for our assembly we can use a similar command "zgrep"
   ```bash
-  seqfu -bnt $VIROME/human_gut_assembly.fa
+  zgrep -c ">" $VIROME/human_gut_assembly.fa.gz
+  ```
+
+  Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) :
+  ```bash
+  seqfu cnt $VIROME/human_gut_assembly.fa.gz
   ```
 
   ### How many reads in FASTQ files?
@@ -183,7 +188,7 @@ and you need to specify the output directory of course.
   <summary>:green_book: Answer</summary>
   
   ```bash
-  genomad end-to-end $VIROME/human_gut_assembly.fa ~/genomad-out  $VIROME/genomad_db/ -t 8
+  genomad end-to-end $VIROME/human_gut_assembly.fa.gz ~/genomad-out  $VIROME/genomad_db/ -t 8
   ```
 
   The parameters are `<ASSEMBLY>`, `<OUTPUT_DIR>`, `<DB_DIR>`, `-t` for the number of threads.
@@ -282,6 +287,7 @@ We can once again install using mamba/conda as below:
   
 ```bash
 mamba create -n checkv -c conda-forge -c bioconda checkv seqfu
+conda activate checkv
 ```
 
 <details>
@@ -464,9 +470,9 @@ The alignments will be saved in BAM files. You should look up what BAM files are
   ```bash
   mkdir -p ~/bams/
   VOTUS=~/checkv-out/viruses.fna
-  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_1.bam -
-  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/ERR6797444_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
-  minimap2 -x sr -a -t 8 $VOTUS $VIROME/reads/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_1.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797444_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
+  minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
   ```
 </details>
   
