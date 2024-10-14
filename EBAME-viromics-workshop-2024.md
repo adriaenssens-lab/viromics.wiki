@@ -76,11 +76,11 @@ We performed a co-assembly (from [this study :link:](https://doi.org/10.1099/mge
 
 You have three paired-end Illumina FASTQ files in this directory:
 
-* `$VIROME/reads/`
+* `$VIROME/ERR679744*`
 
 And a single co-assembly of them:
 
-* `$VIROME/co-assembly/human_gut_assembly.fa`
+* `$VIROME/human_gut_assembly.fa`
 
 :pencil2: Some questions:
 
@@ -93,18 +93,18 @@ And a single co-assembly of them:
   ### How many sequences in a FASTA file
   With bash, you can count the ">" like:
   ```bash
-  grep -c ">" $VIROME/co-assembly/human_gut_assembly.fa
+  grep -c ">" $VIROME/human_gut_assembly.fa
   ```
 
   Or we can use a dedicated tool, called [SeqFu stats](https://telatin.github.io/seqfu2/tools/stats.html) (to get the N50 too):
   ```bash
-  seqfu -bnt $VIROME/co-assembly/human_gut_assembly.fa
+  seqfu -bnt $VIROME/human_gut_assembly.fa
   ```
 
   ### How many reads in FASTQ files?
   A quick way is to count the lines and divide them by four, or count the lines being "+":
   ```bash
-  cat $VIROME/reads/sample_01_R1.fq.gz | gzip -dc | grep -cw "+"
+  cat $VIROME/ERR6797443_1.fastq.gz | gzip -dc | grep -cw "+"
   ```
 </details>
 
@@ -183,7 +183,7 @@ and you need to specify the output directory of course.
   <summary>:green_book: Answer</summary>
   
   ```bash
-  genomad end-to-end $VIROME/co-assembly/human_gut_assembly.fa ~/genomad-out  $VIROME/db/genomad_db/ -t 8
+  genomad end-to-end $VIROME/human_gut_assembly.fa ~/genomad-out  $VIROME/genomad_db/ -t 8
   ```
 
   The parameters are `<ASSEMBLY>`, `<OUTPUT_DIR>`, `<DB_DIR>`, `-t` for the number of threads.
