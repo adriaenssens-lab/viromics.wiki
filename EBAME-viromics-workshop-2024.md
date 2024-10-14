@@ -16,7 +16,7 @@ Using Ubuntu 22 image, we can install some utilities with the following command:
 
 ```bash
 # Execute a script to install some dependencies and configure variables and screen
-curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/setup_vm.sh | bash
+curl -sSL https://gist.githubusercontent.com/telatin/593b5b7ce54fc644725e0ecc02394d34/raw/425aa2c09ca4cfcbf3bc341dcf4fa67663fb1dd5/setup_vm.sh | bash
 
 # Make conda ready to work
 conda init bash
