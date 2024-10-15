@@ -10,6 +10,8 @@ In this workshop you will try to run:
   
 There are many other great virus mining tools which are constantly developed and updated, some focused on only specific sections of the virosphere. You will have to do your own research or look into [tool benchmarks]() on which tools are the best fit for your purpose. 
 
+:warning: A FigShare repository contains intermediate and final expected outputs for this tutorial: [Check it out](https://doi.org/10.6084/m9.figshare.27231678)
+
 ### Setup your VM
 
 Using Ubuntu 22 image, we can install some utilities with the following command:
