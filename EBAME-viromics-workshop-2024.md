@@ -452,6 +452,11 @@ be sure to look up what pipes are, and what the minimap2 parameters might be doi
 
 The alignments will be saved in BAM files. You should look up what BAM files are and what the difference is between BAM and SAM...
 
+For the bam file to be usable in anvio, you will need to index your bam file. You can use Samtools to do this:
+
+```bash
+samtools index -b <sample_X.bam> 
+```
 
 :pencil2: Now try yourself
 
@@ -472,6 +477,15 @@ The alignments will be saved in BAM files. You should look up what BAM files are
   minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797444_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
   minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
   ```
+
+  To index your bam file: 
+
+  ```bash
+  samtools index -b ~/bams/sample_1.bam
+  samtools index -b ~/bams/sample_2.bam
+  samtools index -b ~/bams/sample_3.bam
+  ```
+
 </details>
   
 ## Exploring your data with Anvi'o
