@@ -516,9 +516,9 @@ In the second step, you will create the anvio profiles from the read mapping fil
 
 ```bash
 # CHANGE FILENAMES, PATHS AND THREADS AS APPROPRIATE FOR YOUR OWN COMPUTER
-anvi-profile -i sub_sample_01.bam -c anvio/CONTIGS.db -T 4
-anvi-profile -i sub_sample_02.bam -c anvio/CONTIGS.db -T 4
-anvi-profile -i sub_sample_03.bam -c anvio/CONTIGS.db -T 4
+anvi-profile -i sample_1.bam -c anvio/CONTIGS.db -T 4
+anvi-profile -i sample_2.bam -c anvio/CONTIGS.db -T 4
+anvi-profile -i sample_3.bam -c anvio/CONTIGS.db -T 4
 ```
 Merge profiles to generate the profile database.
 ```bash
