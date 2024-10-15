@@ -311,7 +311,7 @@ Now remember to activate the environment and invoke the help message (similar to
   <summary>:green_book: Answer</summary>
   
   ```bash
-  checkv end_to_end ~/genomad-out/genomad_votus.fna ~/checkv-out -d $VIROME/db/checkv-db-v1.5/ -t 8
+  checkv end_to_end ~/genomad-out/genomad_votus.fna ~/checkv-out -d $VIROME/checkv-db-v1.5/ -t 8
   ```
 
   The parameters are `<ASSEMBLY>`, `<OUTPUT_DIR>`, `-d <DB_DIR>`, `-t` for the number of threads.
