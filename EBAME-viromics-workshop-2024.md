@@ -242,9 +242,7 @@ Now we can use SeqFu to rename the sequences: we will ask to add a prefix (`-p`)
 ```bash
 # Note the multiline command again
 # This will rename the sequences using "votu_" as prefix, and removing the original sequence name
-seqfu cat -p votu_ -z \
-  ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna \
-  > ~/genomad-out/genomad_votus.fna
+seqfu cat --anvio ~/genomad-out/human_gut_assembly_summary/human_gut_assembly_virus.fna > ~/genomad-out/genomad_votus.fna
 ```
 
 We will now consider `~/genomad-out/genomad_votus.fna` to be our final output of geNomad.
