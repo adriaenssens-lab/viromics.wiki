@@ -467,7 +467,7 @@ The alignments will be saved in BAM files. You should look up what BAM files are
   You can process the files manually:
   ```bash
   mkdir -p ~/bams/
-  VOTUS=~/checkv-out/viruses.fna
+  VOTUS=~vOTUs_representatives.fa
   minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_1.bam -
   minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797444_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_2.bam -
   minimap2 -x sr -a -t 8 $VOTUS $VIROME/ERR6797443_{1,2}.fastq.gz | samtools view -bS -F4 - | samtools sort -@ 8 -o ~/bams/sample_3.bam -
