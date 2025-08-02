@@ -21,8 +21,8 @@ more about the system, you can [check their documentation](https://docs.climb.ac
 💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
 
 You can navigate to <https://bryn.climb.ac.uk/> and click on the "Notebook Servers" link on the left hand menu.
-On the right hand side of the screen, you will see a green button with "Launch notebook server".
-:exclamation: Choose a standard notebook with 4 CPUs. Do not use more CPUs otherwise there will be none left for other workshop participants. Don't choose fewer, because then everything will take a long time to run.  
+On the right hand side of the screen, you will see a green button with "Launch notebook server".  
+❗  Choose a standard notebook with 4 CPUs. Do not use more CPUs otherwise there will be none left for other workshop participants. Don't choose fewer, because then everything will take a long time to run.  
 
 Once it's ready, you can click on the notebook link and it will open in a new browser tab or window.  
 
