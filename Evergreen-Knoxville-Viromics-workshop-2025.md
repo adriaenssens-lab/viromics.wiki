@@ -22,7 +22,8 @@ more about the system, you can [check their documentation](https://docs.climb.ac
 
 You can navigate to <https://bryn.climb.ac.uk/> and click on the "Notebook Servers" link on the left hand menu.
 On the right hand side of the screen, you will see a green button with "Launch notebook server".
-Click on the button, choose a standard server (not GPU) and wait for your notebook to be initialised.  
+:exclamation: Choose a standard notebook with 4 CPUs. Do not use more CPUs otherwise there will be none left for other workshop participants. Don't choose fewer, because then everything will take a long time to run.  
+
 Once it's ready, you can click on the notebook link and it will open in a new browser tab or window.  
 
 In the notebook launcher there are many options, we will choose Terminal to begin with.  
