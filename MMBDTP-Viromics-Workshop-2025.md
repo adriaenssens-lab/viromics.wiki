@@ -48,18 +48,15 @@ Just activate using a path provided — open the text file by running:
 
 `vim /shared/team/users/envs.txt`
 
-Copy the path, then close the text file by writing `:q` to quit.  
+Copy the `qc_env` path, then close the text file by writing `:q` to quit.  
 Next, run the following to activate the environment:
 
-`/shared/team/users/{your_name}/input`
-
-Just a reminder: you can use the left panel to navigate and click this file to open.
-
----
-
-Then copy the `qc_env` path and use that to activate the environment:
-
 `conda activate {/path/to/env}`
+
+
+Just a reminder: If you don't like complicated stuff, you can use the left panel to navigate and click this file to open and copy the installed environment path.
+
+
 
 If you wish to install your own environment (read more about the tool [here](https://telatin.github.io/seqfu2/)):
 
@@ -71,7 +68,9 @@ conda activate seqfu
 
 ### Investigating and manipulating files with SeqFu
 
-SeqFu has many different utilities, as you have already experienced several. You may have another tool that does the same thing. For now, we'll use this tool, because we know it works (and it was made by a phriend). 
+***
+
+SeqFu has many different utilities, as you have already experienced for the past few days. You may have another tool that does the same thing. For now, we'll use this tool, because we know it works (and it was made by a phriend). 
 
 Let's run SeqFu stats on the input files:
 
@@ -126,9 +125,9 @@ We'll skip this step now and will only perform the quality checks after we have 
 
 ### Dereplication/deduplication of genomes to vOTUs 
 
-It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
+It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and Python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two Python scripts we're using can be found in `/shared/team/scripts`.
 
-CheckV come with BLAST despite that we are not using CheckV at this step. We need to install and activate its environment. We can once again install using mamba/conda as below:
+CheckV automatically installs **BLAST+** as a dependency, so you don’t need to install BLAST separately. Even though we are not using CheckV directly at this step, we need to install and activate its environment because it contains the required BLAST tools. We can once again install using mamba as below:
   
 ```{bash}
 mamba create -n checkv -c conda-forge -c bioconda checkv
