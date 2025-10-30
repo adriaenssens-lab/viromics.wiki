@@ -52,7 +52,7 @@ We can then "activate" this environment, so our system knows where to grab the c
 This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
 
 First, we'll activate the environment. 
-We all have the environment qc_env with SeqFu installed. You can activate the environment by running `conda activate qc_env`. If, for some reason, yours isn't working, no need to start the installation; just activate using a path provided use `vim /shared/team/users/envs.txt' to open the text file then copy the path then close the text file by writting `:q` to quite then run `/shared/team/users/{your_name}/input` to activate the environment. Just to remind you that you can use the left panel to navigate and click this file to open. 
+We all have the environment `qc_env` with `SeqFu` installed. You can activate the environment by running `conda activate qc_env`. If, for some reason, yours isn't working, no need to start the installation; just activate using a path provided use `vim /shared/team/users/envs.txt' to open the text file then copy the path then close the text file by writting `:q` to quite then run `/shared/team/users/{your_name}/input` to activate the environment. Just to remind you that you can use the left panel to navigate and click this file to open. 
 
 #then copy the qc_env path and use that to activate the environment
 conda activate {/path/to/env}
@@ -72,7 +72,7 @@ Let's run SeqFu stats on the input files:
 
 ```{bash}
 cd /shared/team/users/{your_name}/input
-seqfu stats -n *.fasta
+seqfu stats -n human_gut_assembly.fa
 ```
 
 When we're finished using this programme, we can deactivate the conda environment:
@@ -110,7 +110,7 @@ Typical usage looks like this (remember to use `genomad --help` to look at the o
 ```{bash}
 genomad end-to-end --cleanup --splits 4 --relaxed <INPUT.fa> <PATH/TO/OUTPUT/DIRECTORY> <PATH/TO/GENOMAD-DB>
 
-# example: genomad end-to-end --cleanup --splits 4 --relaxed /shared/team/users/{your_name}/input/human_gut_assembly.fa ~/genomad_output/ /shared/team/db/genomad_db_1.9/genomad_db/
+# example: genomad end-to-end --cleanup --splits 4 --relaxed /shared/team/users/{your_name}/input/human_gut_assembly.fa ~/genomad_output/ /shared/team/db/genomad/genomad_db/
 ```
 
 Genomad produces a lot of outputs. Let's explore!
@@ -285,4 +285,3 @@ Our viruses are uncultured, so we don't know which hosts they may have came from
 ```
 
 ⚠️ We will not run iPHoP as the database is 350Gb :O
-
