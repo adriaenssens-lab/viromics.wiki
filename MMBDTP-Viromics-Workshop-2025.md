@@ -6,7 +6,7 @@ This workshop was created by:
 - Andrea Telatin
 - Ryan Cook
 
-and is supported by Hannah Pye and Deus Kamya. 
+and is supported by Raphael Hans Lwesya. 
 
 Support for the workshop was provided by [CLIMB](https://www.climb.ac.uk/getting-started/).
 
@@ -33,7 +33,7 @@ We all have a directory with the structure `/shared/team/users/{your_name}/`, wh
 `ln -s /shared/team/2025_training/week3/input /shared/team/users/{your_name}/`
 
 Now you should be able to see the directory input having one .fa file and one subdirectory containing six .gz files on your immediate access
- `find /shared/team/users/{your_name}/input`
+ `ls -R /shared/team/users/{your_name}/input`
 
 ## Installing and Running Tools on the Notebook Server
 
@@ -71,7 +71,7 @@ SeqFu has many different utilities, as you have already experienced several. You
 Let's run SeqFu stats on the input files:
 
 ```{bash}
-cd /shared/team/2025_training/week3/input
+cd /shared/team/users/{your_name}/input
 seqfu stats -n *.fasta
 ```
 
@@ -108,9 +108,9 @@ genomad --help
 Typical usage looks like this (remember to use `genomad --help` to look at the options/parameters you can choose, and remember to modify the command to suit your own inputs, outputs and desired options):
 
 ```{bash}
-genomad end-to-end --cleanup --splits 8 --relaxed <INPUT.fa> <PATH/TO/OUTPUT/DIRECTORY> <PATH/TO/GENOMAD-DB>
+genomad end-to-end --cleanup --splits 4 --relaxed <INPUT.fa> <PATH/TO/OUTPUT/DIRECTORY> <PATH/TO/GENOMAD-DB>
 
-# example: genomad end-to-end --cleanup --splits 8 --relaxed /shared/team/inputs/assembly/human_gut_assembly.fa ~/genomad_output/ /shared/team/db/genomad_db_1.9/genomad_db/
+# example: genomad end-to-end --cleanup --splits 4 --relaxed /shared/team/users/{your_name}/input/human_gut_assembly.fa ~/genomad_output/ /shared/team/db/genomad_db_1.9/genomad_db/
 ```
 
 Genomad produces a lot of outputs. Let's explore!
@@ -140,13 +140,13 @@ blastn -query <PATH/TO/my_seqs.fna> -db my_db -outfmt '6 std qlen slen' -max_tar
 Next, calculate pairwise ANI by combining local alignments between sequence pairs:
 
 ```{bash}
-python /shared/team/scripts/anicalc.py -i my_blast.tsv -o my_ani.tsv
+python /shared/team/2025_training/week3/scripts/anicalc.py -i my_blast.tsv -o my_ani.tsv
 ```
 
 Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
 
 ```{bash}
-python /shared/team/scripts/aniclust.py --fna <PATH/TO/my_seqs.fna> --ani my_ani.tsv --out my_clusters.tsv --min_ani 95 --min_tcov 85 --min_qcov 0
+python /shared/team/2025_training/week3/scripts/aniclust.py --fna <PATH/TO/my_seqs.fna> --ani my_ani.tsv --out my_clusters.tsv --min_ani 95 --min_tcov 85 --min_qcov 0
 ```
 
 Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
