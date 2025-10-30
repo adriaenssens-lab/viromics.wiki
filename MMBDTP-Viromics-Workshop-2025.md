@@ -245,40 +245,13 @@ We are not going to do that now, but you can read about it on the [coverm filter
 We will not have time for these analyses today, but you could try it for yourself. Use the counts table from CoverM to feed into the r package vegan for example. 
 
 
-### Phage genome annotation with PHAROKKA
-
-There are many annotation tools available for microbial genomes, with [Prokka](https://github.com/tseemann/prokka) being most widely used, although the bacterial world seems to be shifting towards [bakta](https://github.com/oschwengers/bakta) as a successor to Prokka, and the phage/virus equivalent is [Pharokka](https://github.com/gbouras13/pharokka). In brief, an annotation pipeline performs two main steps:
-
-1: Predict what the coding regions are
-2: Attempt to assign function to the coding regions
-
-You may remember from the previous steps that genomad and checkv already include an annotation step, because they need to compare predicted protein sequences to known virus proteins (and other proteins) to identify hallmark genes. What these programmes are not meant for is the second step, functional annotation. 
-
-We're going to use Pharokka to annotate some of our viruses and then inspect the outputs. It can be installed as following:
-
-```{bash}
-mamba create -n pharokka -c conda-forge -c bioconda pharokka
-```
-
-Database can be found in `/shared/team/db/pharokka_db`
-
-Typical usage looks like this:
-
-```{bash}
-pharokka.py -i my_really_cool_virus.fa -o my_really_cool_annotated_phage_output_directory -d /shared/team/db/pharokka_latest -t 4 -g prodigal-gv 
-```
-
-Smashed through this? Look at the [Pharokka](https://github.com/gbouras13/pharokka) documentation and try out `pharokka_plotter.py`...
-You can also give Phold a try on the Google Collab notebook. 
-
-
 ### What else can I found out about my viruses?
 
-One thing we can do is investigate if our viruses are likely temperate or obligately lytic (some say virulent). There's a few different tools for this but we can use [phageleads](https://phageleads.dk/) as it has a nice online version: [https://phageleads.dk/](https://phageleads.dk/)
+One thing we can do is investigate if our viruses are likely temperate or obligately lytic (some say virulent). There are a few different tools for this but we can use [phageleads](https://phageleads.dk/) as it has a nice online version: [https://phageleads.dk/](https://phageleads.dk/)
 
 Also take a look at [bacphlip](https://github.com/adamhockenberry/bacphlip) or think about what specific genes you can look for to indicate if a virus is likely temperate or not (i.e. what kind of machinery would be needed?)
 
-Our viruses are uncultured, so we don't know which hosts they may have came from. We can make an _in silico_ prediction of the hosts using a number of different methods (e.g. CRISPR hits, nucleotide frequencies, similarity to host (or other viruses)). No tools for this are perfect and results should always be interpreted with a pinch of salt. Thankfully, Simon Roux has bundled all of the tools we might use into a single pipeline called [iPHoP](https://bitbucket.org/srouxjgi/iphop/src/main/). This can be installed using...
+Our viruses are uncultured, so we don't know which hosts they may have come from. We can make an _in silico_ prediction of the hosts using a number of different methods (e.g. CRISPR hits, nucleotide frequencies, similarity to host (or other viruses)). No tools for this are perfect and results should always be interpreted with a pinch of salt. Thankfully, Simon Roux has bundled all of the tools we might use into a single pipeline called [iPHoP](https://bitbucket.org/srouxjgi/iphop/src/main/). This can be installed using...
 
 ```{bash}
 # mamba create -c conda-forge -c bioconda -n iphop_env python=3.8 iphop
