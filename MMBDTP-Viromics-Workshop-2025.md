@@ -51,10 +51,8 @@ We can then "activate" this environment, so our system knows where to grab the c
 
 This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
 
-First, we'll create an environment. 
-We all have the environment qc_env with SeqFu installed. If, for some reason, yours isn't working, no need to start the installation; just activate using a path 
-```{bash}
-vim /shared/team/users/envs.txt
+First, we'll activate the environment. 
+We all have the environment qc_env with SeqFu installed. You can activate the environment by running `conda activate qc_env`. If, for some reason, yours isn't working, no need to start the installation; just activate using a path provided use `vim /shared/team/users/envs.txt' to open the text file then copy the path then close the text file by writting `:q` to quite then run `/shared/team/users/{your_name}/input` to activate the environment. Just to remind you that you can use the left panel to navigate and click this file to open. 
 
 #then copy the qc_env path and use that to activate the environment
 conda activate {/path/to/env}
