@@ -16,53 +16,25 @@ more about the system, you can [check their documentation](https://docs.climb.ac
 
 ---
   
-## Setting up a Notebook Server
-
-💡 A bit more information on Notebooks from the website available [here](https://docs.climb.ac.uk/notebook-servers/read-this-first/).  
-
-You can navigate to <https://bryn.climb.ac.uk/> and click on the "Notebook Servers" link on the left hand menu.
-On the right hand side of the screen, you will see a green button with "Launch notebook server".  
-❗  Choose a standard notebook with 4 CPUs. Do not use more CPUs otherwise there will be none left for other workshop participants. Don't choose fewer, because then everything will take a long time to run.  
-
-Once it's ready, you can click on the notebook link and it will open in a new browser tab or window.  
-
-In the notebook launcher there are many options, we will choose Terminal to begin with.  
-
-ℹ️ Using the notebook means we don't need a terminal app to access the computing environment, and there is no need to install anything on your own laptop.  
-
-## Exploring the space
-
-Everyone has their own private space and access to the shared team space. 
-Use some of the commands below to search the directory structure. 
-
-```{bash}
-whoami
-pwd
-cd 
-ls
-```
-You can also use the file explorer on the left hand side of the notebook. 
-
-
 ## Finding the Input Files
 
-We will be using contigs and read files from one of our own studies on bacteriophages in the human gut published in [Microbial Genomics](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.001236). For the sake of this workshop, we will be using Illumina reads and assemblies only.  
+We will be using contigs and read files from one of our own studies on bacteriophages in the human gut, published in [Microbial Genomics](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.001236). For the sake of this workshop, we will be using Illumina reads and assemblies only.  
 
 The files that we will be using are in the shared space in a folder called `inputs`. There are two ways of getting to them.  
-Using a relative path from your home directory, you can find the folder here: `shared-team/inputs/`
-Using an absolute path: `/shared/team/inputs/`
+Using a relative path from your home directory, you can find the folder here: `/shared-team/2025_training/week3/input`
+Using an absolute path: `/shared/team/2025_training/week3/input`
 
 Have a look at the `assembly`directory. 
 
 
 ## Installing and Running Tools on the Notebook Server
 
-Most bioinformatic programmes aren't a single stand alone tool, they're built on top of other programmes and libraries.
+Most bioinformatic programmes aren't a single standalone tool; they're built on top of other programmes and libraries.
 Because these additional programmes/libraries are essential for the programme to run, they're called "dependencies".
 The version of these dependencies can vary from programme to programme.
 
 For example, programme x may need samtools v1.2.0 to be able to run,
-but programme y may need samtools v0.9.3 and programme y may be unable to run with samtools v1.2.0.
+but programme y may need samtools v0.9.3, and programme y may be unable to run with samtools v1.2.0.
 
 For this reason, many bioinformatic tools are installed using a package manager.
 The most widely used are conda and mamba. These are helpful managers which install
@@ -71,26 +43,39 @@ We can then "activate" this environment, so our system knows where to grab the c
 
 This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
 
-First we'll create an environment. 
+First, we'll create an environment. 
+We all have the environment qc_env with SeqFu installed. If, for some reason, yours isn't working, no need to start the installation; just activate using a path 
 ```{bash}
-conda create --name seqfu
+vim /shared/team/users/envs.txt
+
+#then copy the qc_env path and use that to activate the environment
+conda activate {/path/to/env}
+```
+If you wish to install yours (Read more about the tool [here](https://telatin.github.io/seqfu2/)).
+```{bash}
+mamba create -n seqfu -c conda-forge -c bioconda "seqfu>1.0" -y
 conda activate seqfu
 ``` 
-Then, we'll install the programme [SeqFu](https://telatin.github.io/seqfu2/) in the environment.
+
 
 ```{bash}
 mamba install -c conda-forge -c bioconda "seqfu>1.0"
+# If you still have environment qc_env, then well done, as you have this tool installed, just go ahead and activate the environment.\ 
+If not, feel free to activate qc_env from the envs.txt
+vim /shared/team/users/envs.txt
+#then copy the qc_env path and use that to activate the environment
+conda activate {/path/to/env}
 ```
 
 ### Investigating and manipulating files with SeqFu
 
-SeqFu has many different utilities. You may have another tool that does the same thing. For now, we'll use this tool, because we know it works (and it was made by a phriend). 
+SeqFu has many different utilities, as you have already experienced several. You may have another tool that does the same thing. For now, we'll use this tool, because we know it works (and it was made by a phriend). 
 
 Let's run SeqFu stats on the input files:
 
 ```{bash}
-cd /shared/team/inputs/assembly/
-seqfu stats -n *.fa
+cd /shared/team/2025_training/week4/Hybrid_Assemblies
+seqfu stats -n *.fasta
 ```
 
 When we're finished using this programme, we can deactivate the conda environment:
@@ -99,16 +84,16 @@ When we're finished using this programme, we can deactivate the conda environmen
 conda deactivate
 ```
 
-When deactivating an environment you do not need to specify the name, this is only true when activating an environment.
+When deactivating an environment, you do not need to specify the name; this is only true when activating an environment.
 
 ### geNomad
 
-We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install, check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
+We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install; check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
-GeNomad can be installed as following (here, the creation of the environment and installation are done in one go):
+GeNomad can be installed as following (here, the creation of the environment and installation are done in one go). Have you seen that ```{bash} -y``` at the end of the command? That will automatically accept the installation, removing the need for you to do so:
 
 ```{bash}
-mamba create -n genomad -c conda-forge -c bioconda genomad
+mamba create -n genomad -c conda-forge -c bioconda genomad -y
 ```
 
 As with any conda/mamba environment, you will need to activate the environment to use the programmes within:
