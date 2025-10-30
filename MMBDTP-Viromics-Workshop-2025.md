@@ -37,31 +37,36 @@ Now you should be able to see the directory input having one .fa file and one su
 
 ## Installing and Running Tools on the Notebook Server
 
-Most bioinformatic programmes aren't a single standalone tool; they're built on top of other programmes and libraries.
-Because these additional programmes/libraries are essential for the programme to run, they're called "dependencies".
-The version of these dependencies can vary from programme to programme.
+First, we'll activate the environment.  
+We all have the environment `qc_env` with `SeqFu` installed.  
+You can activate the environment by running:
 
-For example, programme x may need samtools v1.2.0 to be able to run,
-but programme y may need samtools v0.9.3, and programme y may be unable to run with samtools v1.2.0.
+`conda activate qc_env`
 
-For this reason, many bioinformatic tools are installed using a package manager.
-The most widely used are conda and mamba. These are helpful managers which install
-the specific versions you need and save them into their own space (an "environment").
-We can then "activate" this environment, so our system knows where to grab the correct versions of the dependencies.
+If, for some reason, yours isn't working, no need to start the installation.  
+Just activate using a path provided — open the text file by running:
 
-This is a very important concept in managing the installation/usage of different bioinformatic tools and it may be worth [reading further on this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment).
+`vim /shared/team/users/envs.txt`
 
-First, we'll activate the environment. 
-We all have the environment `qc_env` with `SeqFu` installed. You can activate the environment by running `conda activate qc_env`. If, for some reason, yours isn't working, no need to start the installation; just activate using a path provided use `vim /shared/team/users/envs.txt' to open the text file then copy the path then close the text file by writting `:q` to quite then run `/shared/team/users/{your_name}/input` to activate the environment. Just to remind you that you can use the left panel to navigate and click this file to open. 
+Copy the path, then close the text file by writing `:q` to quit.  
+Next, run the following to activate the environment:
 
-#then copy the qc_env path and use that to activate the environment
-conda activate {/path/to/env}
-```
-If you wish to install yours (Read more about the tool [here](https://telatin.github.io/seqfu2/)).
-```{bash}
+`/shared/team/users/{your_name}/input`
+
+Just a reminder: you can use the left panel to navigate and click this file to open.
+
+---
+
+Then copy the `qc_env` path and use that to activate the environment:
+
+`conda activate {/path/to/env}`
+
+If you wish to install your own environment (read more about the tool [here](https://telatin.github.io/seqfu2/)):
+
+```bash
 mamba create -n seqfu -c conda-forge -c bioconda "seqfu>1.0" -y
 conda activate seqfu
-``` 
+```
 
 
 ### Investigating and manipulating files with SeqFu
@@ -87,7 +92,7 @@ When deactivating an environment, you do not need to specify the name; this is o
 
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install; check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
-GeNomad can be installed as following (here, the creation of the environment and installation are done in one go). Have you seen that ```{bash} -y``` at the end of the command? That will automatically accept the installation, removing the need for you to do so:
+GeNomad can be installed as follows (here, the creation of the environment and installation are done in one go). Have you seen that ```{bash} -y``` at the end of the command? That will automatically accept the installation, removing the need for you to do so manually once dependencies have been fetched:
 
 ```{bash}
 mamba create -n genomad -c conda-forge -c bioconda genomad -y
@@ -123,8 +128,14 @@ We'll skip this step now and will only perform the quality checks after we have 
 
 It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two python scripts we're using can be found in `/shared/team/scripts`.
 
+CheckV come with BLAST despite that we are not using CheckV at this step. We need to install and activate its environment. We can once again install using mamba/conda as below:
+  
+```{bash}
+mamba create -n checkv -c conda-forge -c bioconda checkv
+```
 To start off with, create a new folder called `deduplication` and move into the folder. 
 
+Now you can run blast+ commands
 First, create a blast+ database:
 
 ```{bash}
@@ -166,11 +177,7 @@ seqfu list my_vOTUs.txt <PATH/TO/my_seqs.fna> > my_vOTUs.fa
 Now that we have some predicted viruses that are representives of vOTUs, let's look at their completeness!  
 [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.
 
-We can once again install using mamba/conda as below:
-  
-```{bash}
-mamba create -n checkv -c conda-forge -c bioconda checkv
-```
+
 
 Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
 
@@ -190,7 +197,7 @@ Let's have a look at the summary output file.
 If you decide, after looking at the CheckV quality summary, that you want to remove some of the vOTUs from the dataset, you can do it now. Ryan made a little script that uses the tsv file as input, together with the chosen minimum quality score, to subset a list. You can then use the same `seqfu list` approach to subset the fasta file of your vOTUs. 
 
 ```{bash}
-bash /shared/team/scripts/filt.sh <PATH/TO/tsv> [Minimum Quality] > filter.txt
+bash /shared/team/2025_training/week3/scripts/filt.sh <PATH/TO/tsv> [Minimum Quality] > filter.txt
 seqfu list filter.txt <PATH/TO/my_vOTUs.fa> > my_filtered_vOTUs.fa
 ```
 
@@ -245,7 +252,7 @@ We are not going to do that now, but you can read about it on the [coverm filter
 We will not have time for these analyses today, but you could try it for yourself. Use the counts table from CoverM to feed into the r package vegan for example. 
 
 
-### What else can I found out about my viruses?
+### What else can I find out about my viruses?
 
 One thing we can do is investigate if our viruses are likely temperate or obligately lytic (some say virulent). There are a few different tools for this but we can use [phageleads](https://phageleads.dk/) as it has a nice online version: [https://phageleads.dk/](https://phageleads.dk/)
 
@@ -258,3 +265,5 @@ Our viruses are uncultured, so we don't know which hosts they may have come from
 ```
 
 ⚠️ We will not run iPHoP as the database is 350Gb :O
+
+
