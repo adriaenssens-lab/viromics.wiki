@@ -35,10 +35,14 @@ export WD=/shared/team/users/{your_name}/
 ```
  Now, instead of writing our full path to our personal directories, we will write $WD. To link the input directory, we will do: 
 
-`ln -s /shared/team/2025_training/week3/input $WD`
+```bash
+ln -s /shared/team/2025_training/week3/input $WD
+```
 
 Now you should be able to see the directory input having one .fa file and one subdirectory containing six .gz files on your immediate access
- `ls -R $WD/input`
+ ```bash
+ls -R $WD/input
+```
 
 
 
@@ -49,7 +53,9 @@ First, we'll activate the environment.
 We all have the environment `qc_env` with `SeqFu` installed.  
 You can activate the environment by running:
 
-`conda activate qc_env`
+```bash
+conda activate qc_env
+```
 
 <details>
 <summary>Your qc_env not activating? Don't worry, click me
@@ -57,12 +63,16 @@ You can activate the environment by running:
 If, for some reason, yours isn't working, no need to start the installation.  
 Just activate using a path provided — open the text file by running:
 
-`vim /shared/team/users/envs.txt`
+```bash
+vim /shared/team/users/envs.txt
+```
 
 Copy the `qc_env` path, then close the text file by writing `:q` to quit.  
 Next, run the following to activate the environment:
 
-`conda activate {/path/to/env}`
+```bash
+conda activate {/path/to/env}
+```
 
 
 Just a reminder: If you don't like complicated stuff, you can use the left panel to navigate and click this file to open and copy the installed environment path.
