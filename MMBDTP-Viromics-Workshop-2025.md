@@ -24,16 +24,24 @@ The files that we will be using are in the shared space in a folder called `inpu
 Using a relative path from your home directory, you can find the folder here: `/shared-team/2025_training/week3/input`
 Using an absolute path: `/shared/team/2025_training/week3/input`
 
-Have a look at the `assembly`directory.
+Have a look at the `assembly` directory.
 
 Now, after inspecting the files, we are going to make a symbolic link for our input so it reflects as an easy path for us without the need to copy those huge input files.
 
-We all have a directory with the structure `/shared/team/users/{your_name}/`, where `{your_name}` is the name of the directory, which should be your name unless you chose otherwise. 
+But before that, let us make our lives easier as we proceed, we will export our working directory to a simple variable. This will save us from typing long paths every time. We all have a directory with the structure `/shared/team/users/{your_name}/`, where `{your_name}` is your personal directory.
 
-`ln -s /shared/team/2025_training/week3/input /shared/team/users/{your_name}/`
+```bash
+export WD=/shared/team/users/{your_name}/
+```
+ Now, instead of writing our full path to our personal directories, we will write $WD. To link the input directory, we will do: 
+
+`ln -s /shared/team/2025_training/week3/input $WD`
 
 Now you should be able to see the directory input having one .fa file and one subdirectory containing six .gz files on your immediate access
- `ls -R /shared/team/users/{your_name}/input`
+ `ls -R $WD/input`
+
+
+
 
 ## Installing and Running Tools on the Notebook Server
 
@@ -43,6 +51,9 @@ You can activate the environment by running:
 
 `conda activate qc_env`
 
+<details>
+<summary>Your qc_env not activating? Don't worry, click me
+</summary>
 If, for some reason, yours isn't working, no need to start the installation.  
 Just activate using a path provided — open the text file by running:
 
@@ -55,27 +66,31 @@ Next, run the following to activate the environment:
 
 
 Just a reminder: If you don't like complicated stuff, you can use the left panel to navigate and click this file to open and copy the installed environment path.
+</details> 
 
 
+<details>
+  <summary>You are not satisfied with the first alternative, but are still searching for seqfu? Click me</summary>
+If you don’t have `seqfu` or prefer not to use the shared environment, you can install it in your own environment (not recommended as it may take a long time to resolve sometimes, if you can use the available path to activate the environment)
+ and install it using:
 
-If you wish to install your own environment (read more about the tool [here](https://telatin.github.io/seqfu2/)):
-
-```bash
+```{bash}
 mamba create -n seqfu -c conda-forge -c bioconda "seqfu>1.0" -y
 conda activate seqfu
 ```
+</details> 
+You can read more about the tool [Here](https://telatin.github.io/seqfu2/).
 
 
 ### Investigating and manipulating files with SeqFu
 
-***
 
 SeqFu has many different utilities, as you have already experienced for the past few days. You may have another tool that does the same thing. For now, we'll use this tool, because we know it works (and it was made by a phriend). 
 
 Let's run SeqFu stats on the input files:
 
 ```{bash}
-cd /shared/team/users/{your_name}/input
+cd $WD/input
 seqfu stats -n human_gut_assembly.fa
 ```
 
@@ -114,8 +129,24 @@ Typical usage looks like this (remember to use `genomad --help` to look at the o
 ```{bash}
 genomad end-to-end --cleanup --splits 4 --relaxed <INPUT.fa> <PATH/TO/OUTPUT/DIRECTORY> <PATH/TO/GENOMAD-DB>
 
-# example: genomad end-to-end --cleanup --splits 4 --relaxed /shared/team/users/{your_name}/input/human_gut_assembly.fa ~/genomad_output/ /shared/team/db/genomad/genomad_db/
 ```
+
+
+
+<details>
+  <summary>Wanna help on this</summary>
+
+You can run something similar to this
+
+```{bash}
+genomad end-to-end --cleanup --splits 4 --relaxed $WD/input/human_gut_assembly.fa $WD/genomad_output/ /shared/team/db/genomad/genomad_db/
+```
+</details> 
+
+
+
+
+
 
 Genomad produces a lot of outputs. Let's explore!
 
@@ -125,7 +156,7 @@ We'll skip this step now and will only perform the quality checks after we have 
 
 ### Dereplication/deduplication of genomes to vOTUs 
 
-It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and Python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two Python scripts we're using can be found in `/shared/team/scripts`.
+It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and Python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two Python scripts we're using can be found in `/shared/team/2025_training/week3/scripts/`.
 
 CheckV automatically installs **BLAST+** as a dependency, so you don’t need to install BLAST separately. Even though we are not using CheckV directly at this step, we need to install and activate its environment because it contains the required BLAST tools. We can once again install using mamba as below:
   
@@ -159,13 +190,13 @@ Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters
 python /shared/team/2025_training/week3/scripts/aniclust.py --fna <PATH/TO/my_seqs.fna> --ani my_ani.tsv --out my_clusters.tsv --min_ani 95 --min_tcov 85 --min_qcov 0
 ```
 
-Take a look at the `my_clusters.tsv` file, this contains two tab-delimitied columns (i.e. separated by tabs). The first is a representative sequence for each cluster, this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
+Take a look at the `my_clusters.tsv` file, which contains two tab-delimited columns (i.e. separated by tabs). The first is a representative sequence for each cluster; this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
 
 ```{bash}
 awk '{print $1}' my_clusters.tsv > my_vOTUs.txt
 ```
 
-We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed (remember to activate the environment)! This will take a list of sequence IDs and extract the matching seqs from a fasta file:
+We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed (remember to activate the environment)! This will take a list of sequence IDs and extract the matching sequences from a fasta file:
 
 ```{bash}
 seqfu list my_vOTUs.txt <PATH/TO/my_seqs.fna> > my_vOTUs.fa
@@ -173,7 +204,7 @@ seqfu list my_vOTUs.txt <PATH/TO/my_seqs.fna> > my_vOTUs.fa
   
 ### Checking quality of vOTU genomes with CheckV
 
-Now that we have some predicted viruses that are representives of vOTUs, let's look at their completeness!  
+Now that we have some predicted viruses that are representatives of vOTUs, let's look at their completeness!  
 [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/) is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.
 
 
@@ -212,7 +243,7 @@ Here you can create an environment with both minimap2 and samtools installed:
 mamba create -n mapping -c conda-forge -c bioconda minimap2 samtools
 ```
 
-Remember to activate the environment and invoke the help menus as we have done previously. This is a great way to test that you're in the correct environment and your programmes have installed successfully.
+Remember to activate the environment and invoke the help menus as we have done previously. This is a great way to test that you're in the correct environment and your programmes have been installed successfully.
 
 A typical minimap2 command looks like this:
 
@@ -233,12 +264,12 @@ Run this comment for the three samples.
 We will take the .bam files and use these to see how many reads map to each of these vOTUs. 
 
 #### CoverM
-We will use [CoverM](https://github.com/wwood/CoverM) to calculate the relative abudances of the vOTUs in each of the samples. 
+We will use [CoverM](https://github.com/wwood/CoverM) to calculate the relative abundances of the vOTUs in each of the samples. 
 
 ```{bash}
 mamba create -n coverm -c conda-forge -c bioconda coverm
 ```
-As inputs for CoverM, we will use the bam files we have just generated. CoverM also allows you to do the mapping, but since we've already done that, no need to redo it. 
+As inputs for CoverM, we will use the BAM files we have just generated. CoverM also allows you to do the mapping, but since we've already done that, no need to redo it. 
 
 ```{bash}
 coverm contig --methods mean --bam-files sample_1.bam sample_2.bam sample_3.bam > coverm_mean.tsv
@@ -253,11 +284,11 @@ We will not have time for these analyses today, but you could try it for yoursel
 
 ### What else can I find out about my viruses?
 
-One thing we can do is investigate if our viruses are likely temperate or obligately lytic (some say virulent). There are a few different tools for this but we can use [phageleads](https://phageleads.dk/) as it has a nice online version: [https://phageleads.dk/](https://phageleads.dk/)
+One thing we can do is investigate if our viruses are likely temperate or obligately lytic (some say virulent). There are a few different tools for this, but we can use [phageleads](https://phageleads.dk/) as it has a nice online version: [https://phageleads.dk/](https://phageleads.dk/)
 
-Also take a look at [bacphlip](https://github.com/adamhockenberry/bacphlip) or think about what specific genes you can look for to indicate if a virus is likely temperate or not (i.e. what kind of machinery would be needed?)
+Also, take a look at [bacphlip](https://github.com/adamhockenberry/bacphlip) or think about what specific genes you can look for to indicate if a virus is likely temperate or not (i.e. what kind of machinery would be needed?)
 
-Our viruses are uncultured, so we don't know which hosts they may have come from. We can make an _in silico_ prediction of the hosts using a number of different methods (e.g. CRISPR hits, nucleotide frequencies, similarity to host (or other viruses)). No tools for this are perfect and results should always be interpreted with a pinch of salt. Thankfully, Simon Roux has bundled all of the tools we might use into a single pipeline called [iPHoP](https://bitbucket.org/srouxjgi/iphop/src/main/). This can be installed using...
+Our viruses are uncultured, so we don't know which hosts they may have come from. We can make an _in silico_ prediction of the hosts using a number of different methods (e.g. CRISPR hits, nucleotide frequencies, similarity to host (or other viruses)). No tools for this are perfect, and results should always be interpreted with a pinch of salt. Thankfully, Simon Roux has bundled all of the tools we might use into a single pipeline called [iPHoP](https://bitbucket.org/srouxjgi/iphop/src/main/). This can be installed using...
 
 ```{bash}
 # mamba create -c conda-forge -c bioconda -n iphop_env python=3.8 iphop
