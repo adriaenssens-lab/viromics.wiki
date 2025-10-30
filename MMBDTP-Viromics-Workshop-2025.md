@@ -24,8 +24,16 @@ The files that we will be using are in the shared space in a folder called `inpu
 Using a relative path from your home directory, you can find the folder here: `/shared-team/2025_training/week3/input`
 Using an absolute path: `/shared/team/2025_training/week3/input`
 
-Have a look at the `assembly`directory. 
+Have a look at the `assembly`directory.
 
+Now, after inspecting the files, we are going to make a symbolic link for our input so it reflects as an easy path for us without the need to copy those huge input files.
+
+We all have a directory with the structure `/shared/team/users/{your_name}/`, where `{your_name}` is the name of the directory, which should be your name unless you chose otherwise. 
+
+`ln -s /shared/team/2025_training/week3/input /shared/team/users/{your_name}/`
+
+Now you should be able to see the directory input having one .fa file and one subdirectory containing six .gz files on your immediate access
+ `find /shared/team/users/{your_name}/input`
 
 ## Installing and Running Tools on the Notebook Server
 
@@ -58,15 +66,6 @@ conda activate seqfu
 ``` 
 
 
-```{bash}
-mamba install -c conda-forge -c bioconda "seqfu>1.0"
-# If you still have environment qc_env, then well done, as you have this tool installed, just go ahead and activate the environment.\ 
-If not, feel free to activate qc_env from the envs.txt
-vim /shared/team/users/envs.txt
-#then copy the qc_env path and use that to activate the environment
-conda activate {/path/to/env}
-```
-
 ### Investigating and manipulating files with SeqFu
 
 SeqFu has many different utilities, as you have already experienced several. You may have another tool that does the same thing. For now, we'll use this tool, because we know it works (and it was made by a phriend). 
@@ -74,7 +73,7 @@ SeqFu has many different utilities, as you have already experienced several. You
 Let's run SeqFu stats on the input files:
 
 ```{bash}
-cd /shared/team/2025_training/week4/Hybrid_Assemblies
+cd /shared/team/2025_training/week3/input
 seqfu stats -n *.fasta
 ```
 
