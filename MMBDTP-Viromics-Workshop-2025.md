@@ -182,15 +182,15 @@ checkv end_to_end my_vOTUs.fa <OUTPUT_DIRECTORY> -d </PATH/TO/CHECKV/DB> -t 8
 ```
 
 Reminders:  
-- we are using the vOTUs, but could do this directly on the genomad predicted virus genomes as well  
-- you can choose your own ouput directory, but best to put it in your home directory
-- the path to the checkv database is `/shared/team/db/checkv-db-v1.5/`
+- We are using the vOTUs, but could do this directly on the genomad predicted virus genomes as well  
+- You can choose your own output directory, but best to put it in your home directory
+- The path to the CheckV database is `/shared/team/db/checkV/checkv-db-v1.5/`
   
 Let's have a look at the summary output file.
 
-#### [optional] Removing low quality predictions
+#### [optional] Removing low-quality predictions
 
-If you decide - after looking at the CheckV quality summary - that you want to remove some of the vOTUs from the dataset, you can do it now. Ryan made a little script that uses the tsv file as input together with the chosen minimum quality score to subset a list. You can then use the same `seqfu list` approach to subset the fasta file of your vOTUs. 
+If you decide, after looking at the CheckV quality summary, that you want to remove some of the vOTUs from the dataset, you can do it now. Ryan made a little script that uses the tsv file as input, together with the chosen minimum quality score, to subset a list. You can then use the same `seqfu list` approach to subset the fasta file of your vOTUs. 
 
 ```{bash}
 bash /shared/team/scripts/filt.sh <PATH/TO/tsv> [Minimum Quality] > filter.txt
@@ -199,9 +199,9 @@ seqfu list filter.txt <PATH/TO/my_vOTUs.fa> > my_filtered_vOTUs.fa
 
 ### Minimap2 and Samtools
 
-The easiest way to define presence/absence of vOTUs within a sample and then estimate their abundance, is by mapping the reads back to the assembly. There are loads of mappers/aligners available ([BWA](https://github.com/lh3/bwa), [bowtie2](https://github.com/BenLangmead/bowtie2), and [bbmap](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/) to name a few), but we're going to use [Minimap2](https://github.com/lh3/minimap2). Whatever mapper you use, it's very likely that you'll use [samtools](https://github.com/samtools/samtools) to process the output.
+The easiest way to define the presence/absence of vOTUs within a sample and then estimate their abundance is by mapping the reads back to the assembly. There are loads of mappers/aligners available ([BWA](https://github.com/lh3/bwa), [bowtie2](https://github.com/BenLangmead/bowtie2), and [bbmap](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/) to name a few), but we're going to use [Minimap2](https://github.com/lh3/minimap2). Whatever mapper you use, you'll likely use [samtools](https://github.com/samtools/samtools) to process the output.
 
-The reads can be found here: `/shared/team/inputs/reads/`. There are forward and reverse illumina reads for three samples. 
+The reads can be found here: `/shared/team/2025_training/week3/input/reads`. There are forward and reverse Illumina reads for three samples. 
 
 Here you can create an environment with both minimap2 and samtools installed:
 
@@ -217,7 +217,7 @@ A typical minimap2 command looks like this:
 minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
 ```
 
-There's a lot going on in this command (because it's actually three commands separated by pipes (`|`) :open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
+There's a lot going on in this command (because it's actually three commands separated by pipes (`|`):open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
 
 The alignments will be saved in BAM files. You should look up what BAM files are and what the difference is between BAM and SAM...
 
