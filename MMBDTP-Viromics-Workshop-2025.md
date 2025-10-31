@@ -257,13 +257,13 @@ A typical minimap2 command looks like this:
 minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
 ```
 
-There's a lot going on in this command (because it's actually three commands separated by pipes (`|`):open_mouth:), be sure to look up what pipes are, and what the minimap2 parameters might be doing).
+A lot is going on in this command (because it's actually three commands separated by pipes (`|`)). Be sure to look up what pipes are, and what the minimap2 parameters might be doing.
 
 The alignments will be saved in BAM files. You should look up what BAM files are and what the difference is between BAM and SAM...
 
 Run this comment for the three samples. 
 
-:info: In cases where you have a lot of samples, you would write a for loop to run all of them in sequence in one go, or use `parallel` to run the commands from a text file. 
+**💡 Tip:**: In cases where you have a lot of samples, you would write a for loop to run all of them in sequence in one go, or use `parallel` to run the commands from a text file. 
 
 ### Generating a counts table for diversity analyses
 
