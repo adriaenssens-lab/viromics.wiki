@@ -284,7 +284,7 @@ mamba create -n coverm -c conda-forge -c bioconda coverm
 ```
 As inputs for CoverM, we will use the BAM files we have just generated. CoverM also allows you to do the mapping, but since we've already done that, no need to redo it. 
 Let`s move to the mapping output directory
-```bash
+```{bash}
 cd $WD/mapping_output/
 ```
 There we have our outputs from minimap2, and we can use them as input for coverm
