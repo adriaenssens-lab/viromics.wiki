@@ -24,7 +24,7 @@ The files that we will be using are in the shared space in a folder called `inpu
 Using a relative path from your home directory, you can find the folder here: `/shared-team/2025_training/week3/input`
 Using an absolute path: `/shared/team/2025_training/week3/input`
 
-Have a look at the `assembly` directory.
+Have a look at the `input` directory.
 
 Now, after inspecting the files, we are going to make a symbolic link for our input so it reflects as an easy path for us without the need to copy those huge input files.
 
@@ -89,7 +89,7 @@ mamba create -n seqfu -c conda-forge -c bioconda "seqfu>1.0" -y
 conda activate seqfu
 ```
 </details> 
-You can read more about the tool [Here](https://telatin.github.io/seqfu2/).
+You can read more about the tool https://telatin.github.io/seqfu2/.
 
 
 ### Investigating and manipulating files with SeqFu
@@ -154,10 +154,6 @@ genomad end-to-end --cleanup --splits 4 --relaxed $WD/input/human_gut_assembly.f
 </details> 
 
 
-
-
-
-
 Genomad produces a lot of outputs. Let's explore!
 
 ### [optional] Checking quality of genomes with CheckV
@@ -168,7 +164,7 @@ We'll skip this step now and will only perform the quality checks after we have 
 
 It is commonplace in virome analyses to cluster similar sequences together at the approximate level of species. These clustered sequences are referred to as viral operational taxonomic units (vOTUs). To do this, we're going to use a combination of [BLAST](https://www.ncbi.nlm.nih.gov/books/NBK279690/) and Python scripts that are available alongside [CheckV](https://bitbucket.org/berkeleylab/checkv/src/master/). Note that the two Python scripts we're using can be found in `/shared/team/2025_training/week3/scripts/`.
 
-CheckV automatically installs **BLAST+** as a dependency, so you don’t need to install BLAST separately. Even though we are not using CheckV directly at this step, we need to install and activate its environment because it contains the required BLAST tools. We can once again install using mamba as below:
+CheckV automatically installs **BLAST+** as a dependency, so you don’t need to install BLAST separately. Even though we are not using CheckV directly at this step, we need to install and activate its environment because it contains the required BLAST tools. We can once again install using Mamba as below:
   
 ```{bash}
 mamba create -n checkv -c conda-forge -c bioconda checkv
@@ -182,7 +178,7 @@ First, create a blast+ database:
 makeblastdb -in <PATH/TO/my_seqs.fna> -dbtype nucl -out my_db
 ```
 
-Next, use megablast from blast+ package to perform all-vs-all blastn of sequences:
+Next, use megablast from the blast+ package to perform all-vs-all blastn of sequences:
 
 ```{bash}
 blastn -query <PATH/TO/my_seqs.fna> -db my_db -outfmt '6 std qlen slen' -max_target_seqs 10000 -out my_blast.tsv -num_threads 4
@@ -289,7 +285,7 @@ You could now further filter the mapping results to only report contigs that hav
 We are not going to do that now, but you can read about it on the [coverm filter](https://wwood.github.io/CoverM/coverm-filter.html) page. 
 
 #### Diversity analyses
-We will not have time for these analyses today, but you could try it for yourself. Use the counts table from CoverM to feed into the r package vegan for example. 
+We will not have time for these analyses today, but you could try it for yourself. Use the counts table from CoverM to feed into the R package vegan, for example. 
 
 
 ### What else can I find out about my viruses?
