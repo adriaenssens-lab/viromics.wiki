@@ -33,7 +33,7 @@ But before that, let us make our lives easier as we proceed, we will export our 
 ```bash
 export WD=/shared/team/users/{your_name}/
 ```
- Now, instead of writing our full path to our personal directories, we will write $WD. To link the input directory, we will do: 
+ Now, instead of writing our full path to our personal directories, we will write `$WD`. To link the input directory, we will do: 
 
 ```bash
 ln -s /shared/team/2025_training/week3/input $WD
