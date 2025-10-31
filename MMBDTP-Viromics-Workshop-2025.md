@@ -175,37 +175,37 @@ Now you can run blast+ commands
 First, create a blast+ database:
 
 ```{bash}
-makeblastdb -in <PATH/TO/my_seqs.fna> -dbtype nucl -out my_db
+makeblastdb -in <PATH/TO/my_seqs.fna> -dbtype nucl -out $WD/my_db
 ```
 
 Next, use megablast from the blast+ package to perform all-vs-all blastn of sequences:
 
 ```{bash}
-blastn -query <PATH/TO/my_seqs.fna> -db my_db -outfmt '6 std qlen slen' -max_target_seqs 10000 -out my_blast.tsv -num_threads 4
+blastn -query <PATH/TO/my_seqs.fna> -db $WD/my_db -outfmt '6 std qlen slen' -max_target_seqs 10000 -out $WD/my_blast.tsv -num_threads 4
 ```
 
 Next, calculate pairwise ANI by combining local alignments between sequence pairs:
 
 ```{bash}
-python /shared/team/2025_training/week3/scripts/anicalc.py -i my_blast.tsv -o my_ani.tsv
+python /shared/team/2025_training/week3/scripts/anicalc.py -i $WD/my_blast.tsv -o $WD/my_ani.tsv
 ```
 
 Finally, perform UCLUST-like clustering using the [MIUVIG recommended-parameters](https://www.nature.com/articles/nbt.4306) (95% ANI + 85% AF):
 
 ```{bash}
-python /shared/team/2025_training/week3/scripts/aniclust.py --fna <PATH/TO/my_seqs.fna> --ani my_ani.tsv --out my_clusters.tsv --min_ani 95 --min_tcov 85 --min_qcov 0
+python /shared/team/2025_training/week3/scripts/aniclust.py --fna <PATH/TO/my_seqs.fna> --ani $WD/my_ani.tsv --out $WD/my_clusters.tsv --min_ani 95 --min_tcov 85 --min_qcov 0
 ```
 
 Take a look at the `my_clusters.tsv` file, which contains two tab-delimited columns (i.e. separated by tabs). The first is a representative sequence for each cluster; this is what we're interested in. To get them, we'll use an awk command to get the first column and write it to a new file called `my_vOTUs.txt`:
 
 ```{bash}
-awk '{print $1}' my_clusters.tsv > my_vOTUs.txt
+awk '{print $1}' $WD/my_clusters.tsv > $WD/my_vOTUs.txt
 ```
 
 We can then use a handy utility in `seqfu` called `seqfu list`, which is already installed (remember to activate the environment)! This will take a list of sequence IDs and extract the matching sequences from a fasta file:
 
 ```{bash}
-seqfu list my_vOTUs.txt <PATH/TO/my_seqs.fna> > my_vOTUs.fa
+seqfu list $WD/my_vOTUs.txt <PATH/TO/my_seqs.fna> > $WD/my_vOTUs.fa
 ```  
   
 ### Checking quality of vOTU genomes with CheckV
@@ -218,7 +218,7 @@ Now that we have some predicted viruses that are representatives of vOTUs, let's
 Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
 
 ```{bash}
-checkv end_to_end my_vOTUs.fa <OUTPUT_DIRECTORY> -d </PATH/TO/CHECKV/DB> -t 4
+checkv end_to_end $WD/my_vOTUs.fa $WD/checkv_output -d </PATH/TO/CHECKV/DB> -t 4
 ```
 
 Reminders:  
@@ -233,8 +233,8 @@ Let's have a look at the summary output file.
 If you decide, after looking at the CheckV quality summary, that you want to remove some of the vOTUs from the dataset, you can do it now. Ryan made a little script that uses the tsv file as input, together with the chosen minimum quality score, to subset a list. You can then use the same `seqfu list` approach to subset the fasta file of your vOTUs. 
 
 ```{bash}
-bash /shared/team/2025_training/week3/scripts/filt.sh <PATH/TO/tsv> [Minimum Quality] > filter.txt
-seqfu list filter.txt <PATH/TO/my_vOTUs.fa> > my_filtered_vOTUs.fa
+bash /shared/team/2025_training/week3/scripts/filt.sh <PATH/TO/tsv> [Minimum Quality] > $WD/filter.txt
+seqfu list $WD/filter.txt <PATH/TO/my_vOTUs.fa> > $WD/my_filtered_vOTUs.fa
 ```
 
 ### Minimap2 and Samtools
@@ -248,13 +248,16 @@ Here you can create an environment with both minimap2 and samtools installed:
 ```{bash}
 mamba create -n mapping -c conda-forge -c bioconda minimap2 samtools
 ```
-
+Let's make a directory for our outputs
+```bash
+mkdir mapping_output
+```
 Remember to activate the environment and invoke the help menus as we have done previously. This is a great way to test that you're in the correct environment and your programmes have been installed successfully.
 
 A typical minimap2 command looks like this:
 
 ```{bash}
-minimap2 -x sr -a -t 4 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
+minimap2 -x sr -a -t 4 <MY_VOTUS.fa> $WD/input/reads/<sample_X_R1.fq.gz> $WD/input/reads/<sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o $WD/mapping_output/<sample_X.bam>
 ```
 
 A lot is going on in this command (because it's actually three commands separated by pipes (`|`)). Be sure to look up what pipes are, and what the minimap2 parameters might be doing.
@@ -276,6 +279,11 @@ We will use [CoverM](https://github.com/wwood/CoverM) to calculate the relative 
 mamba create -n coverm -c conda-forge -c bioconda coverm
 ```
 As inputs for CoverM, we will use the BAM files we have just generated. CoverM also allows you to do the mapping, but since we've already done that, no need to redo it. 
+Let`s move to the mapping output directory
+```bash
+cd $WD/mapping_output/
+```
+There we have our outputs from minimap2, and we can use them as input for coverm
 
 ```{bash}
 coverm contig --methods mean --bam-files sample_1.bam sample_2.bam sample_3.bam > coverm_mean.tsv
