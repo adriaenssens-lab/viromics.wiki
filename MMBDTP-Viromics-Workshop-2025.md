@@ -140,7 +140,7 @@ Typical usage looks like this (remember to use `genomad --help` to look at the o
 genomad end-to-end --cleanup --splits 4 --relaxed <INPUT.fa> <PATH/TO/OUTPUT/DIRECTORY> <PATH/TO/GENOMAD-DB>
 
 ```
-
+ Here is the path to the genomad database, `/shared/team/db/genomad/genomad_db/`
 
 
 <details>
