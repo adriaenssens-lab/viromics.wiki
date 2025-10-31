@@ -218,7 +218,7 @@ Now that we have some predicted viruses that are representatives of vOTUs, let's
 Now remember to activate the environment and invoke the help message (similar to geNomad above...). Once you've done that, typical usage looks a bit like this:
 
 ```{bash}
-checkv end_to_end my_vOTUs.fa <OUTPUT_DIRECTORY> -d </PATH/TO/CHECKV/DB> -t 8
+checkv end_to_end my_vOTUs.fa <OUTPUT_DIRECTORY> -d </PATH/TO/CHECKV/DB> -t 4
 ```
 
 Reminders:  
@@ -254,7 +254,7 @@ Remember to activate the environment and invoke the help menus as we have done p
 A typical minimap2 command looks like this:
 
 ```{bash}
-minimap2 -x sr -a -t 8 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
+minimap2 -x sr -a -t 4 <MY_VOTUS.fa> <sample_X_R1.fq.gz> <sample_X_R2.fq.gz> | samtools view -bS -F4 - | samtools sort -\@ 16 - -o <sample_X.bam>
 ```
 
 A lot is going on in this command (because it's actually three commands separated by pipes (`|`)). Be sure to look up what pipes are, and what the minimap2 parameters might be doing.
