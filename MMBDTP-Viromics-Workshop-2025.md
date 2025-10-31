@@ -228,7 +228,10 @@ Reminders:
   
 Let's have a look at the summary output file.
 
-#### [optional] Removing low-quality predictions
+<details>
+<summary>You want to part ways with low-quality predictions?
+</summary>
+Removing low-quality predictions
 
 If you decide, after looking at the CheckV quality summary, that you want to remove some of the vOTUs from the dataset, you can do it now. Ryan made a little script that uses the tsv file as input, together with the chosen minimum quality score, to subset a list. You can then use the same `seqfu list` approach to subset the fasta file of your vOTUs. 
 
@@ -236,6 +239,7 @@ If you decide, after looking at the CheckV quality summary, that you want to rem
 bash /shared/team/2025_training/week3/scripts/filt.sh <PATH/TO/tsv> [Minimum Quality] > $WD/filter.txt
 seqfu list $WD/filter.txt <PATH/TO/my_vOTUs.fa> > $WD/my_filtered_vOTUs.fa
 ```
+</details>
 
 ### Minimap2 and Samtools
 
