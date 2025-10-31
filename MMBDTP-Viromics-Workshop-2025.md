@@ -21,7 +21,7 @@ more about the system, you can [check their documentation](https://docs.climb.ac
 We will be using contigs and read files from one of our own studies on bacteriophages in the human gut, published in [Microbial Genomics](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.001236). For the sake of this workshop, we will be using Illumina reads and assemblies only.  
 
 The files that we will be using are in the shared space in a folder called `inputs`. There are two ways of getting to them.  
-Using a relative path from your home directory, you can find the folder here: `/shared-team/2025_training/week3/input`
+Using a relative path from your home directory, you can find the folder here: `/shared/team/2025_training/week3/input`
 Using an absolute path: `/shared/team/2025_training/week3/input`
 
 Have a look at the `input` directory.
