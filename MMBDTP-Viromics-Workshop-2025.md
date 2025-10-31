@@ -116,7 +116,7 @@ When deactivating an environment, you do not need to specify the name; this is o
 
 We will be using geNomad to identify bacteriophages and plasmids in genome/microbiome/virome assemblies. The tool is very easy to install; check the documentation [here](https://portal.nersc.gov/genomad/installation.html).
 
-GeNomad can be installed as follows (here, the creation of the environment and installation are done in one go). Have you seen that ```{bash} -y``` at the end of the command? That will automatically accept the installation, removing the need for you to do so manually once dependencies have been fetched:
+GeNomad can be installed as follows (here, the creation of the environment and installation are done in one go). Have you seen that `-y` at the end of the command? That will automatically accept the installation, removing the need for you to do so manually once dependencies have been fetched:
 
 ```{bash}
 mamba create -n genomad -c conda-forge -c bioconda genomad -y
