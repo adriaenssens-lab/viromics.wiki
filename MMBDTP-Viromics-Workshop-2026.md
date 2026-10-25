@@ -7,12 +7,12 @@
 
 <p>Support for the workshop was provided by <a href="https://www.climb.ac.uk/getting-started/">CLIMB</a>.</p>
 <p>CLIMB allows us to run the entire workshop from your browser, using
-Linux terminals (but Jupyter notebooks and R Studio are available too). To learn
+Linux terminals (but Jupyter notebooks and RStudio are available too). To learn
 more about the system, you can <a href="https://docs.climb.ac.uk/">check their documentation</a>.</p>
 <hr>
 <h2>Workflow at a glance</h2>
-<pre><code>assembly (.fa) ──► geNomad ──► dereplicate.sh ──► CheckV ──► minimap2 + samtools ──► CoverM
-                  (find viruses)  (cluster to vOTUs)  (quality)    (map reads)            (abundance table)
+<pre><code>assembly (.fa) &#9472;&#9472;&#9658; geNomad &#9472;&#9472;&#9658; dereplicate.sh &#9472;&#9472;&#9658; CheckV &#9472;&#9472;&#9658; minimap2 + samtools ──► CoverM 
+              (find viruses) (cluster to vOTUs) (quality)      (map reads)        (abundance table)
 </code></pre>
 <hr>
 <h2>Setting Up</h2>
@@ -35,7 +35,7 @@ export ENVS=/shared/team/conda/rlwesya.mmb-dtp       # the shared conda environm
 </code></pre>
 <hr>
 <h2>Using Conda Environments</h2>
-<h3>How an environment is installed (read only — do not run)</h3>
+<h3>How an environment is installed (read only - do not run)</h3>
 <p>In real projects you will usually install tools yourself with <code>mamba</code>. For example, this is how the geNomad environment was created: the environment is created and the tool installed in one go, and the <code>-y</code> at the end automatically accepts the installation.</p>
 <pre><code class="language-bash"># Example only — already done for you
 mamba create -n genomad -c conda-forge -c bioconda genomad -y
@@ -63,7 +63,7 @@ Abundance table | $ENVS/coverm | CoverM
 
 <p>Take a look at <code>my_clusters.tsv</code>. Which clusters have the most members?</p>
 &lt;details&gt;
-&lt;summary&gt;Curious what is inside the script? Click me&lt;/summary&gt;
+&lt;summary&gt; Curious what is inside the script? Click me&lt;/summary&gt;
 <pre><code class="language-bash">less /shared/team/2025_training/week3/scripts/dereplicate.sh
 </code></pre>
 <p>Each of the five steps is a single command. Try running them one by one yourself if you want to see what each produces.</p>
