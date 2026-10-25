@@ -62,12 +62,12 @@ Abundance table | $ENVS/coverm | CoverM
 
 
 <p>Take a look at <code>my_clusters.tsv</code>. Which clusters have the most members?</p>
-&lt;details&gt;
-&lt;summary&gt; Curious what is inside the script? Click me&lt;/summary&gt;
+<details>
+<summary> Curious what is inside the script? Click me </summary>
 <pre><code class="language-bash">less /shared/team/2025_training/week3/scripts/dereplicate.sh
 </code></pre>
 <p>Each of the five steps is a single command. Try running them one by one yourself if you want to see what each produces.</p>
-&lt;/details&gt;
+</details>
 <hr>
 <h2>Checking Quality of vOTU Genomes with CheckV</h2>
 <p>Now that we have some predicted viruses that are representatives of vOTUs, let's look at their completeness! <a href="https://bitbucket.org/berkeleylab/checkv/src/master/">CheckV</a> is a tool developed to assess the quality and completeness of viral genomes assembled from viromes/metagenomes.</p>
@@ -85,8 +85,8 @@ conda deactivate
 <li>The path to the CheckV database is <code>/shared/team/db/checkV/checkv-db-v1.5/</code></li>
 </ul>
 <p>Let's have a look at the summary output file, <code>$WD/checkv_output/quality_summary.tsv</code>.</p>
-&lt;details&gt;
-&lt;summary&gt;Want to part ways with low-quality predictions? Click me&lt;/summary&gt;
+<details>
+<summary> Want to part ways with low-quality predictions? Click me </summary>
 <p>If, after looking at the CheckV quality summary, you want to remove some of the vOTUs, you can do it now. Ryan made a little script that takes the summary file and a chosen minimum quality, and returns a list of vOTUs to keep. You then use <code>seqfu list</code> to subset the fasta file.</p>
 <pre><code class="language-bash">conda activate $ENVS/qc_env
 bash /shared/team/2025_training/week3/scripts/filt.sh $WD/checkv_output/quality_summary.tsv [Minimum Quality] &gt; $WD/filter.txt
@@ -94,7 +94,7 @@ seqfu list $WD/filter.txt $WD/deduplication/my_vOTUs.fa &gt; $WD/my_filtered_vOT
 conda deactivate
 </code></pre>
 <p>If you do this, use <code>my_filtered_vOTUs.fa</code> instead of <code>my_vOTUs.fa</code> in the mapping step.</p>
-&lt;/details&gt;
+</details>
 <hr>
 <h2>Mapping Reads with Minimap2 and Samtools</h2>
 <p>The easiest way to define the presence/absence of vOTUs within a sample and then estimate their abundance is by mapping the reads back to the vOTUs. There are loads of mappers/aligners available (<a href="https://github.com/lh3/bwa">BWA</a>, <a href="https://github.com/BenLangmead/bowtie2">bowtie2</a>, and <a href="https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbmap-guide/">bbmap</a> to name a few), but we're going to use <a href="https://github.com/lh3/minimap2">Minimap2</a>. Whatever mapper you use, you'll likely use <a href="https://github.com/samtools/samtools">samtools</a> to process the output.</p>
