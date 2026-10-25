@@ -11,7 +11,7 @@ Linux terminals (but Jupyter notebooks and RStudio are available too). To learn
 more about the system, you can <a href="https://docs.climb.ac.uk/">check their documentation</a>.</p>
 <hr>
 <h2>Workflow at a glance</h2>
-<pre><code>assembly (.fa) &#9472;&#9472;&#9658; geNomad &#9472;&#9472;&#9658; dereplicate.sh &#9472;&#9472;&#9658; CheckV &#9472;&#9472;&#9658; minimap2 + samtools ──► CoverM 
+<pre><code>assembly (.fa) &#9472;&#9472;&#9658; geNomad &#9472;&#9472;&#9658; dereplicate.sh &#9472;&#9472;&#9658; CheckV &#9472;&#9472;&#9658; minimap2 + samtools &#9472;&#9472;&#9658; CoverM 
               (find viruses) (cluster to vOTUs) (quality)      (map reads)        (abundance table)
 </code></pre>
 <hr>
@@ -201,3 +201,4 @@ ls -R $WD/input
 ```
 
 ---
+<!-- reusussing the arow &#9472;&#9472;&#9658;-->
