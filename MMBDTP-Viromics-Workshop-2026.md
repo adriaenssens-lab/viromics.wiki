@@ -36,7 +36,7 @@ export ENVS=/shared/team/conda/rlwesya.mmb-dtp       # the shared conda environm
 <hr>
 <h2>Using Conda Environments</h2>
 <h3>How an environment is installed (read only - do not run)</h3>
-<p>In real projects you will usually install tools yourself with <code>mamba</code>. For example, this is how the geNomad environment was created: the environment is created and the tool installed in one go, and the <code>-y</code> at the end automatically accepts the installation.</p>
+<p>In real projects you will usually install tools yourself with <code>mamba/conda</code>. For example, this is how the geNomad environment was created: the environment is created and the tool installed in one go, and the <code>-y</code> at the end automatically accepts the installation.</p>
 <pre><code class="language-bash"># Example only — already done for you
 mamba create -n genomad -c conda-forge -c bioconda genomad -y
 </code></pre>
