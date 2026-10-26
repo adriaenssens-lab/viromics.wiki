@@ -60,6 +60,8 @@ Genome quality | $ENVS/checkv | CheckV, BLAST+
 Read mapping | $ENVS/mapping | minimap2, samtools
 Abundance table | $ENVS/coverm | CoverM
 
+On Progress....................................
+
 
 <p>Take a look at <code>my_clusters.tsv</code>. Which clusters have the most members?</p>
 <details>
